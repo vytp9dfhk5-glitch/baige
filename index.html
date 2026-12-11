@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>白鸽慧译 APP 原型</title>
     <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./v11.css" />
   </head>
   <body>
     <div class="page-shell">
@@ -40,15 +41,15 @@
                     <button class="code-button" id="send-code" type="button">获取验证码</button>
                   </div>
                 </label>
-                <button class="login-button" id="login-submit" type="button">登录 / 注册</button>
-                <p class="login-hint" id="login-hint">未注册手机号将自动创建账号。</p>
+                <button class="login-button" id="login-submit" type="button">登录</button>
+                <p class="login-hint" id="login-hint">仅限有效员工登录。演示账号：13800138000，验证码：123456。</p>
               </section>
             </section>
 
             <section class="app-view" data-view="home">
               <header class="home-header">
                 <h1>白鸽慧译</h1>
-                <button class="device-status device-status--disconnected" id="device-status" type="button">
+                <button hidden class="device-status device-status--disconnected" id="device-status" type="button">
                   <span></span>
                   设备未连接
                 </button>
@@ -347,8 +348,8 @@
                       <span></span>
                       <span></span>
                     </div>
-                    <p>正在生成纪要...</p>
-                    <div class="ai-question">1300 多个数据产品有没有覆盖金融...</div>
+                    <p>正在转写并生成文字纪要，请稍候…</p>
+                    <div class="ai-question">文字完成后即可阅读，图文纪要的图片将单独生成</div>
                   </div>
 
                   <article class="summary-template" data-template-panel="standard">
@@ -359,10 +360,6 @@
                     <div class="summary-section">
                       <strong>二、会议结论</strong>
                       <p>各方初步认可通过产业共创专区、私有化专区与独立行业数据空间三类模式推进合作。</p>
-                    </div>
-                    <div class="summary-section">
-                      <strong>待办事项</strong>
-                      <p>进一步梳理金融风控专区构想，明确短期行动和中长期规划的负责人。</p>
                     </div>
                   </article>
 
@@ -376,8 +373,8 @@
                       <p>智能核保问答、理赔材料预审、保单知识助手、销售培训陪练。</p>
                     </div>
                     <div class="summary-section">
-                      <strong>优选方向</strong>
-                      <p>优先验证知识助手与内部陪练，因为投入轻、反馈快。</p>
+                      <strong>待验证事项</strong>
+                      <p>知识助手与内部陪练的适用场景、投入成本及效果仍待验证，优先级待确认。</p>
                     </div>
                   </article>
 
@@ -385,7 +382,7 @@
                     <div class="summary-meta-block">
                       <p><strong>主题:</strong> 厦门可信数据空间合作推进</p>
                       <p><strong>时间:</strong> 2026-05-26 15:00:04</p>
-                      <p><strong>参与人:</strong> 余雪薇</p>
+                      <p><strong>参与人:</strong> @余雪薇</p>
                     </div>
 
                     <div class="poster-preview">
@@ -494,57 +491,38 @@
 	                </div>
 	              </header>
 
-		              <section class="settings-stack">
-		                <article class="setting-row setting-row--stack panel">
-		                  <button class="setting-value-row" id="edit-nickname" type="button">
-		                    <div>
-		                      <strong>昵称</strong>
-		                      <p id="user-nickname-display" data-auto-nickname="true">未设置</p>
-		                    </div>
-		                    <span class="setting-arrow"></span>
-		                  </button>
-		                </article>
+              <section class="settings-stack settings-stack--profile">
+                <div class="settings-profile">
+                  <span class="settings-avatar" aria-hidden="true"></span>
+                  <div class="settings-profile-info">
+                    <strong id="user-nickname-display" data-auto-nickname="true">未设置</strong>
+                    <span id="settings-phone-display">未登录</span>
+                  </div>
+                  <button class="settings-nickname-edit" id="edit-nickname" type="button">修改昵称</button>
+                </div>
 
-	                <article class="device-setting-card device-setting-card--unset">
-		                  <div class="device-card-top">
-		                    <strong>设备设置</strong>
-		                    <span class="device-connection-badge device-connection-badge--disconnected" id="device-connection-badge" hidden><i></i>设备未连接</span>
-		                  </div>
-		                  <button class="device-card-main" id="open-device-bluetooth" type="button">
-		                    <div>
-	                      <strong id="device-entry-title">设备名称</strong>
-	                      <p id="device-name-display">白鸽会议记录仪 A01</p>
-		                    </div>
-		                    <span class="device-card-arrow"></span>
-		                  </button>
-		                </article>
+                <article hidden class="device-setting-card device-setting-card--unset">
+                  <div class="device-card-top"><strong>设备设置</strong><span class="device-connection-badge device-connection-badge--disconnected" id="device-connection-badge" hidden><i></i>设备未连接</span></div>
+                  <button class="device-card-main" id="open-device-bluetooth" type="button"><div><strong id="device-entry-title">设备名称</strong><p id="device-name-display">白鸽会议记录仪 A01</p></div><span class="device-card-arrow"></span></button>
+                </article>
 
-	                <button class="setting-row setting-action panel" id="open-voice-library" type="button">
-	                  <div>
-	                    <strong>声纹库</strong>
-	                    <p>管理已录制声纹，用于区分会议发言人</p>
-	                  </div>
-	                  <span class="setting-arrow"></span>
-	                </button>
-
-	                <button class="setting-row setting-action panel" id="open-hotwords" type="button">
-	                  <div>
-	                    <strong>热词库</strong>
-	                    <p>自定义人名、地名、专业名词，提高转写准确率</p>
-	                  </div>
-	                  <span class="setting-arrow"></span>
-	                </button>
-
-	                <button class="setting-row setting-action setting-action--logout panel" id="logout-account" type="button">
-	                  <div>
-	                    <strong>退出登录</strong>
-	                    <p>退出当前账号，返回手机号验证码登录</p>
-	                  </div>
-	                </button>
-	              </section>
+                <div class="settings-feature-card">
+                  <button class="settings-feature" id="open-voice-library" type="button">
+                    <svg class="settings-feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M3 12h3l2-3 3 6 3-6 2 3h5"/></svg>
+                    <span class="settings-feature-copy"><strong>声纹库</strong><span>管理已录制声纹，用于识别会议发言人</span></span>
+                    <span class="settings-feature-arrow" aria-hidden="true"></span>
+                  </button>
+                  <button class="settings-feature" id="open-hotwords" type="button">
+                    <svg class="settings-feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c1 4-1 5-1 7 2-1 3-2 3-4 4 3 6 6 6 9a8 8 0 0 1-16 0c0-3 2-5 4-7 0 3 1 4 2 4"/><path d="M9 17h.01M15 17h.01"/></svg>
+                    <span class="settings-feature-copy"><strong>热词库</strong><span>自定义人名、地名、专业名词，提高转写准确率</span></span>
+                    <span class="settings-feature-arrow" aria-hidden="true"></span>
+                  </button>
+                </div>
+                <button class="settings-logout" id="logout-account" type="button">退出登录</button>
+              </section>
 	            </section>
 
-            <section class="app-view feature-view bluetooth-native-view" data-view="bluetooth-native">
+            <section hidden class="app-view feature-view bluetooth-native-view" data-view="bluetooth-native">
               <header class="native-bluetooth-header">
                 <button class="back-button" id="bluetooth-native-back" type="button" aria-label="返回">‹</button>
                 <div>
@@ -680,7 +658,7 @@
             <section class="app-view feature-view" data-view="voice-library">
               <header class="detail-header">
                 <button class="back-button" id="voice-library-back" type="button" aria-label="返回">‹</button>
-                <h2>声纹库</h2>
+                <h2>企业声纹库</h2>
                 <span class="header-spacer"></span>
               </header>
 
@@ -803,11 +781,11 @@
                   </button>
                   <button class="modal-template" type="button" data-template-choice="brainstorm">
                     <strong>头脑风暴</strong>
-                    <span>灵感点、方案归类、优选方向</span>
+                    <span>创意观点、不同意见与待验证事项</span>
                   </button>
                   <button class="modal-template" type="button" data-template-choice="visual">
                     <strong>图文纪要</strong>
-                    <span>适合群内同步的摘要图结构</span>
+                    <span>会议概括图与详细文字纪要</span>
                   </button>
                 </div>
                 <button class="confirm-button" id="confirm-template" type="button">确认生成</button>
@@ -819,7 +797,7 @@
               <div class="modal-sheet panel">
                 <div class="modal-handle"></div>
                 <h3>切换纪要模板</h3>
-                <p>默认选中当前模板，选择不同模板后会重新生成报告。</p>
+                <p>不同模板的内容分别保存，已生成的模板可直接查看。</p>
                 <div class="modal-template-list">
                   <button class="modal-template summary-template-option" type="button" data-summary-template="standard">
                     <strong>标准会议纪要</strong>
@@ -831,7 +809,7 @@
                   </button>
                   <button class="modal-template summary-template-option" type="button" data-summary-template="brainstorm">
                     <strong>头脑风暴</strong>
-                    <span>灵感点、方案归类、优选方向</span>
+                    <span>创意观点、不同意见与待验证事项</span>
                   </button>
                 </div>
                 <button class="confirm-button" id="confirm-summary-template" type="button">确认切换</button>
@@ -1025,7 +1003,7 @@
 	                  </button>
 	                  <button class="detail-action-item" id="history-more-export" type="button">
 	                    <strong>导出</strong>
-	                    <span>选择 Word 或 PDF 格式导出会议纪要</span>
+	                    <span>选择音频或会议纪要导出</span>
 	                  </button>
 	                  <button class="detail-action-item detail-action-item--danger" id="history-more-delete" type="button">
 	                    <strong>删除</strong>
@@ -1134,9 +1112,10 @@
 	                    <strong>编辑</strong>
 	                    <span>编辑标题、时间、参与人和 AI 纪要内容</span>
 	                  </button>
+	                  <button class="detail-action-item" id="detail-share-open" type="button"><strong>分享</strong><span>选择分享和抄送的内部同事</span></button>
 	                  <button class="detail-action-item" id="detail-export-open" type="button">
 	                    <strong>导出</strong>
-	                    <span>选择 Word 或 PDF 格式导出会议纪要</span>
+	                    <span>选择音频或会议纪要导出</span>
 	                  </button>
 	                  <button class="detail-action-item detail-action-item--danger" id="detail-delete-open" type="button">
 	                    <strong>删除</strong>
@@ -1332,7 +1311,7 @@
 
         let seconds = 30;
         sendCode.disabled = true;
-        loginHint.textContent = "验证码已发送，原型中输入任意 4-6 位数字即可登录。";
+        loginHint.textContent = "演示验证码为 123456，未接入短信服务。";
         loginHint.classList.remove("login-hint--error");
         sendCode.textContent = `${seconds}s`;
         window.clearInterval(sendCode.timer);
@@ -1358,9 +1337,15 @@
           return;
         }
 
+        if (loginPhone.value !== "13800138000" || loginCode.value !== "123456") {
+          loginHint.textContent = "演示账号或验证码不正确；实际登录需通过员工统一鉴权。";
+          loginHint.classList.add("login-hint--error");
+          return;
+        }
         loginHint.classList.remove("login-hint--error");
+        document.querySelector("#settings-phone-display").textContent = maskPhone(loginPhone.value);
 	        if (userNicknameDisplay && (userNicknameDisplay.dataset.autoNickname === "true" || userNicknameDisplay.textContent.trim() === "未设置")) {
-	          userNicknameDisplay.textContent = maskPhone(loginPhone.value);
+	          userNicknameDisplay.textContent = "余雪薇";
 	          userNicknameDisplay.dataset.autoNickname = "true";
 	        }
 	        showView("home");
@@ -1617,9 +1602,10 @@
 	        window.clearInterval(sendCode.timer);
 	        loginPhone.value = "";
 	        loginCode.value = "";
+          document.querySelector("#settings-phone-display").textContent = "未登录";
 	        sendCode.disabled = false;
 	        sendCode.textContent = "获取验证码";
-	        loginHint.textContent = "未注册手机号将自动创建账号。";
+	        loginHint.textContent = "仅限有效员工登录。演示账号：13800138000，验证码：123456。";
 	        loginHint.classList.remove("login-hint--error");
 	        userNicknameDisplay.textContent = "未设置";
 	        userNicknameDisplay.dataset.autoNickname = "true";
@@ -1661,28 +1647,19 @@
 	        startRecording.focus();
 	      }
 
-	      startRecording.addEventListener("click", () => {
-	        if (deviceConnectionState !== "connected") {
-	          openRecordDeviceModal();
-	          return;
-	        }
-	        beginRecording();
-	      });
-
-	      recordDeviceCancel.addEventListener("click", closeRecordDeviceModal);
-	      recordDevicePhone.addEventListener("click", () => {
-	        recordDeviceModal.classList.remove("record-device-modal--open");
-	        recordDeviceModal.setAttribute("aria-hidden", "true");
-	        recordDeviceModal.hidden = true;
-	        beginRecording();
-	      });
+          startRecording.addEventListener("click", async () => {
+            if (recorderCard.classList.contains("is-recording")) return;
+            await startMobileRecording();
+          });
 
       pauseRecording.addEventListener("click", () => {
         const isPaused = recorderCard.classList.toggle("is-paused");
         pauseRecording.textContent = isPaused ? "继续" : "暂停";
+        toggleMobileRecording(isPaused);
       });
 
       finishRecording.addEventListener("click", () => {
+        finishMobileRecording();
         selectedTemplate = "standard";
         recordingTemplateButtons.forEach((item) => {
           item.classList.toggle("modal-template--active", item.dataset.templateChoice === "standard");
@@ -1707,12 +1684,7 @@
       document.querySelector("#confirm-template").addEventListener("click", () => {
         templateModal.classList.remove("template-modal--open");
         templateModal.setAttribute("aria-hidden", "true");
-        openDetail({
-          title: "新会议录音",
-          meta: "刚刚 · " + templateLabel(selectedTemplate) + " · 00:00:18",
-          from: "history",
-          template: selectedTemplate,
-        });
+        createRecordedMeeting(selectedTemplate);
       });
 
       const detailTabs = document.querySelectorAll(".tab-button[data-detail-tab]");
@@ -1745,12 +1717,14 @@
       }
 
       function selectTemplate(template, options = {}) {
+        if (typeof prepareTemplateSwitch === "function") options = prepareTemplateSwitch(template, options);
         currentSummaryTemplate = template;
         summaryTemplateTrigger.dataset.currentTemplate = template;
         summaryTemplateTrigger.textContent = templateLabel(template);
         if (options.skipLoading) {
           summaryLoading.classList.remove("summary-loading--active");
           templatePanels.forEach((panel) => panel.classList.toggle("summary-template--active", panel.dataset.templatePanel === template));
+          if (typeof v11RenderTasks === "function") v11RenderTasks();
           return;
         }
 
@@ -1760,6 +1734,7 @@
         selectTemplate.loadingTimer = window.setTimeout(() => {
           summaryLoading.classList.remove("summary-loading--active");
           templatePanels.forEach((panel) => panel.classList.toggle("summary-template--active", panel.dataset.templatePanel === template));
+          if (typeof finishTemplateGeneration === "function") finishTemplateGeneration(template);
         }, 900);
       }
 
@@ -1799,11 +1774,13 @@
       }
 
       function openDetail({ title, meta, from, template = "standard", historyItem = null }) {
+        if (typeof restoreMeetingTemplates === "function") restoreMeetingTemplates(historyItem);
         activeHistoryItem = historyItem;
         detailTitle.textContent = title;
         detailMeta.textContent = meta;
         setDetailDefaultTab();
         selectTemplate(template, { skipLoading: true });
+        if (typeof v11ApplyMeetingAccess === "function") v11ApplyMeetingAccess(historyItem);
         showView("detail", { from });
       }
 
@@ -1958,6 +1935,7 @@
         });
 
         updateActiveHistory(detailTitle.textContent, nextMeta);
+        if (typeof saveMeetingTemplate === "function") saveMeetingTemplate();
         closeModal(detailEditModal, "detail-edit-modal--open");
       }
 
@@ -2139,7 +2117,7 @@
       document.querySelector("#detail-edit-save").addEventListener("click", saveDetailEdit);
       document.querySelector("#detail-export-open").addEventListener("click", () => {
         closeModal(detailMoreModal, "detail-more-modal--open");
-        openModal(exportFormatModal, "export-format-modal--open");
+        openExportChoice();
       });
       document.querySelector("#export-format-close").addEventListener("click", () => closeModal(exportFormatModal, "export-format-modal--open"));
       document.querySelector("#export-format-cancel").addEventListener("click", () => closeModal(exportFormatModal, "export-format-modal--open"));
@@ -2775,6 +2753,7 @@
 
         historyItems.forEach((item) => {
           item.querySelector(".history-category-badge")?.remove();
+          if (typeof v11UpdateHistoryBadge === "function") v11UpdateHistoryBadge(item);
           item.classList.toggle("history-item--inside-folder", !isRoot);
           item.hidden = !visibleItems.has(item);
         });
@@ -2859,6 +2838,10 @@
       function openHistoryMore(item) {
         activeHistoryMenuItem = item;
         historyMoreTitle.textContent = item.dataset.title;
+        const canEdit = !item.dataset.relationship || item.dataset.relationship === "own";
+        ["#history-more-edit", "#history-more-export", "#history-more-delete"].forEach((selector) => {
+          document.querySelector(selector).hidden = !canEdit;
+        });
         openModal(historyMoreModal, "history-more-modal--open");
       }
 
@@ -3089,7 +3072,7 @@
         closeHistoryMore();
         if (!item) return;
         openHistoryItemDetail(item);
-        openModal(exportFormatModal, "export-format-modal--open");
+        openExportChoice();
       });
       document.querySelector("#history-more-delete").addEventListener("click", () => {
         const item = activeHistoryMenuItem;
@@ -3303,5 +3286,6 @@
       renderHistoryScope();
       renderHistoryList();
     </script>
+    <script src="./v11.js"></script>
   </body>
 </html>
