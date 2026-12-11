@@ -5,3 +5,8 @@ backups/
 logs/
 tmp/
 .repo-git/
+
+# macOS
+.DS_Store
+# WPS 临时锁文件
+.~*

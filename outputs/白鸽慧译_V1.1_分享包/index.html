@@ -1,0 +1,3291 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>白鸽慧译 APP 原型</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./v11.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <main class="app-stage">
+        <section class="phone-frame">
+          <div class="phone-screen">
+            <header class="status-bar">
+              <span>9:41</span>
+              <div class="status-icons" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+            </header>
+
+            <section class="app-view app-view--active login-view" data-view="login">
+              <section class="login-hero">
+                <div class="login-mark" aria-hidden="true">
+                  <span></span>
+                </div>
+                <h1>白鸽慧译</h1>
+              </section>
+
+              <section class="login-card panel">
+                <label class="login-field">
+                  <span>手机号</span>
+                  <input id="login-phone" type="tel" inputmode="numeric" maxlength="11" placeholder="请输入手机号" aria-label="手机号" />
+                </label>
+                <label class="login-field login-field--code">
+                  <span>验证码</span>
+                  <div class="code-row">
+                    <input id="login-code" type="text" inputmode="numeric" maxlength="6" placeholder="请输入验证码" aria-label="验证码" />
+                    <button class="code-button" id="send-code" type="button">获取验证码</button>
+                  </div>
+                </label>
+                <button class="login-button" id="login-submit" type="button">登录</button>
+                <p class="login-hint" id="login-hint">仅限有效员工登录。演示账号：13800138000，验证码：123456。</p>
+              </section>
+            </section>
+
+            <section class="app-view" data-view="home">
+              <header class="home-header">
+                <h1>白鸽慧译</h1>
+                <button hidden class="device-status device-status--disconnected" id="device-status" type="button">
+                  <span></span>
+                  设备未连接
+                </button>
+              </header>
+
+              <section class="recorder-home panel" id="recorder-card">
+                <div class="timer-display" id="timer-value">00:00:00</div>
+
+                <div class="voice-stage voice-stage--idle" id="voice-stage" aria-hidden="true">
+	                  <span class="voice-ring voice-ring--a"></span>
+	                  <span class="voice-ring voice-ring--b"></span>
+	                  <span class="voice-ring voice-ring--c"></span>
+	                  <button class="record-orb" id="start-recording" type="button">
+	                    <span class="orb-particles" aria-hidden="true"></span>
+	                    <span class="orb-face" aria-hidden="true">
+	                      <span class="orb-eye orb-eye--left"></span>
+	                      <span class="orb-eye orb-eye--right"></span>
+	                    </span>
+	                    <span class="record-orb-label">开始录音</span>
+	                  </button>
+	                </div>
+
+                <div class="recorder-actions recorder-actions--hidden" id="recording-actions">
+                  <button class="action-button action-button--pause" id="pause-recording" type="button">暂停</button>
+                  <button class="action-button action-button--primary" id="finish-recording" type="button">结束</button>
+                </div>
+              </section>
+            </section>
+
+            <section class="app-view" data-view="history">
+              <header class="screen-header history-header">
+                <button class="history-folder-back" id="history-folder-back" type="button" aria-label="返回历史记录" hidden>‹</button>
+                <div class="history-scope-heading">
+                  <button class="history-folder-title-button" id="history-folder-title-button" type="button" disabled>
+                    <h2 id="history-scope-title">历史记录</h2>
+                    <span class="history-folder-title-edit" aria-hidden="true"></span>
+                  </button>
+                  <p id="history-scope-meta" hidden></p>
+                </div>
+	              <button class="history-folder-delete" id="history-folder-delete" type="button" hidden>删除</button>
+              </header>
+
+              <section class="search-row panel">
+                <input id="history-search" type="search" placeholder="搜索会议标题、日期" aria-label="搜索历史会议" />
+                <button class="search-button" type="button">搜</button>
+              </section>
+
+              <section class="folder-panel" id="folder-panel">
+                <div class="folder-tabs" id="folder-tabs"></div>
+              </section>
+
+              <section class="history-list" id="history-list">
+                <button class="history-item" type="button" data-title="05-25 保险科技与AI模型应用" data-meta="椰苏 05-29 15:30 · 标准会议纪要 · 44:53">
+                  <span class="file-icon"></span>
+                  <span class="history-main">
+                    <strong>05-25 保险科技与AI模型应用</strong>
+                    <small>椰苏 05-29 15:30 · 标准会议纪要 · 44:53</small>
+                  </span>
+                  <span class="dot-menu"></span>
+                </button>
+                <button class="history-item" type="button" data-title="05-28 文件名前带日期" data-meta="椰苏 05-29 15:30 · 图文纪要 · 44:53">
+                  <span class="file-icon"></span>
+                  <span class="history-main">
+                    <strong>05-28 文件名前带日期</strong>
+                    <small>椰苏 05-29 15:30 · 图文纪要 · 44:53</small>
+                  </span>
+                  <span class="dot-menu"></span>
+                </button>
+                <button class="history-item" type="button" data-title="05-28 时间倒序" data-meta="椰苏 05-29 15:30 · 头脑风暴 · 44:53">
+                  <span class="file-icon"></span>
+                  <span class="history-main">
+                    <strong>05-28 时间倒序</strong>
+                    <small>椰苏 05-29 15:30 · 头脑风暴 · 44:53</small>
+                  </span>
+                  <span class="dot-menu"></span>
+                </button>
+                <button class="history-item" type="button" data-title="05-27 不允许为空" data-meta="椰苏 05-29 15:30 · 标准会议纪要 · 44:53">
+                  <span class="file-icon"></span>
+                  <span class="history-main">
+                    <strong>05-27 不允许为空</strong>
+                    <small>椰苏 05-29 15:30 · 标准会议纪要 · 44:53</small>
+                  </span>
+                  <span class="dot-menu"></span>
+                </button>
+                <button class="history-item" type="button" data-title="05-26 可信数据空间合作框架" data-meta="余雪薇 05-26 15:00 · 图文纪要 · 01:22:01">
+                  <span class="file-icon"></span>
+                  <span class="history-main">
+                    <strong>05-26 可信数据空间合作框架</strong>
+                    <small>余雪薇 05-26 15:00 · 图文纪要 · 01:22:01</small>
+                  </span>
+                  <span class="dot-menu"></span>
+                </button>
+                <button class="history-item" type="button" data-title="05-24 项目例会行动项确认" data-meta="林舟 05-24 10:30 · 标准会议纪要 · 38:12">
+                  <span class="file-icon"></span>
+                  <span class="history-main">
+                    <strong>05-24 项目例会行动项确认</strong>
+                    <small>林舟 05-24 10:30 · 标准会议纪要 · 38:12</small>
+                  </span>
+                  <span class="dot-menu"></span>
+                </button>
+                <button class="history-item" type="button" data-title="05-23 数据资产入表讨论" data-meta="周敏 05-23 16:20 · 标准会议纪要 · 52:08">
+                  <span class="file-icon"></span>
+                  <span class="history-main">
+                    <strong>05-23 数据资产入表讨论</strong>
+                    <small>周敏 05-23 16:20 · 标准会议纪要 · 52:08</small>
+                  </span>
+                  <span class="dot-menu"></span>
+                </button>
+                <button class="history-item" type="button" data-title="05-22 产品体验走查" data-meta="许念 05-22 19:10 · 图文纪要 · 29:46">
+                  <span class="file-icon"></span>
+                  <span class="history-main">
+                    <strong>05-22 产品体验走查</strong>
+                    <small>许念 05-22 19:10 · 图文纪要 · 29:46</small>
+                  </span>
+                  <span class="dot-menu"></span>
+                </button>
+                <button class="history-item" type="button" data-title="05-21 跨部门需求同步" data-meta="唐易 05-21 09:45 · 标准会议纪要 · 41:25">
+                  <span class="file-icon"></span>
+                  <span class="history-main">
+                    <strong>05-21 跨部门需求同步</strong>
+                    <small>唐易 05-21 09:45 · 标准会议纪要 · 41:25</small>
+                  </span>
+                  <span class="dot-menu"></span>
+                </button>
+                <button class="history-item" type="button" data-title="05-20 营销方案头脑风暴" data-meta="秦露 05-20 14:00 · 头脑风暴 · 01:05:32">
+                  <span class="file-icon"></span>
+                  <span class="history-main">
+                    <strong>05-20 营销方案头脑风暴</strong>
+                    <small>秦露 05-20 14:00 · 头脑风暴 · 01:05:32</small>
+                  </span>
+                  <span class="dot-menu"></span>
+                </button>
+                <button class="history-item" type="button" data-title="05-19 交付风险复盘" data-meta="纪然 05-19 17:30 · 标准会议纪要 · 36:18">
+                  <span class="file-icon"></span>
+                  <span class="history-main">
+                    <strong>05-19 交付风险复盘</strong>
+                    <small>纪然 05-19 17:30 · 标准会议纪要 · 36:18</small>
+                  </span>
+                  <span class="dot-menu"></span>
+                </button>
+                <button class="history-item" type="button" data-title="05-18 客户访谈整理" data-meta="沈砚 05-18 11:00 · 图文纪要 · 47:59">
+                  <span class="file-icon"></span>
+                  <span class="history-main">
+                    <strong>05-18 客户访谈整理</strong>
+                    <small>沈砚 05-18 11:00 · 图文纪要 · 47:59</small>
+                  </span>
+                  <span class="dot-menu"></span>
+                </button>
+                <button class="history-item" type="button" data-title="05-17 研发排期评审" data-meta="罗清 05-17 15:40 · 标准会议纪要 · 58:20">
+                  <span class="file-icon"></span>
+                  <span class="history-main">
+                    <strong>05-17 研发排期评审</strong>
+                    <small>罗清 05-17 15:40 · 标准会议纪要 · 58:20</small>
+                  </span>
+                  <span class="dot-menu"></span>
+                </button>
+                <button class="history-item" type="button" data-title="05-16 预算调整讨论" data-meta="孟澜 05-16 13:20 · 标准会议纪要 · 33:04">
+                  <span class="file-icon"></span>
+                  <span class="history-main">
+                    <strong>05-16 预算调整讨论</strong>
+                    <small>孟澜 05-16 13:20 · 标准会议纪要 · 33:04</small>
+                  </span>
+                  <span class="dot-menu"></span>
+                </button>
+                <button class="history-item" type="button" data-title="05-15 可信数据空间二期讨论" data-meta="余雪薇 05-15 18:10 · 头脑风暴 · 49:37">
+                  <span class="file-icon"></span>
+                  <span class="history-main">
+                    <strong>05-15 可信数据空间二期讨论</strong>
+                    <small>余雪薇 05-15 18:10 · 头脑风暴 · 49:37</small>
+                  </span>
+                  <span class="dot-menu"></span>
+                </button>
+                <button class="history-item" type="button" data-title="05-14 合作伙伴沟通会" data-meta="陈序 05-14 16:00 · 图文纪要 · 45:16">
+                  <span class="file-icon"></span>
+                  <span class="history-main">
+                    <strong>05-14 合作伙伴沟通会</strong>
+                    <small>陈序 05-14 16:00 · 图文纪要 · 45:16</small>
+                  </span>
+                  <span class="dot-menu"></span>
+                </button>
+                <button class="history-item" type="button" data-title="05-13 数据合规评审" data-meta="顾遥 05-13 10:00 · 标准会议纪要 · 01:03:44">
+                  <span class="file-icon"></span>
+                  <span class="history-main">
+                    <strong>05-13 数据合规评审</strong>
+                    <small>顾遥 05-13 10:00 · 标准会议纪要 · 01:03:44</small>
+                  </span>
+                  <span class="dot-menu"></span>
+                </button>
+                <button class="history-item" type="button" data-title="05-12 数据产品目录梳理" data-meta="贺闻 05-12 09:20 · 标准会议纪要 · 42:11">
+                  <span class="file-icon"></span>
+                  <span class="history-main">
+                    <strong>05-12 数据产品目录梳理</strong>
+                    <small>贺闻 05-12 09:20 · 标准会议纪要 · 42:11</small>
+                  </span>
+                  <span class="dot-menu"></span>
+                </button>
+                <button class="history-item" type="button" data-title="05-11 金融风控专区共创会" data-meta="余雪薇 05-11 15:30 · 图文纪要 · 56:43">
+                  <span class="file-icon"></span>
+                  <span class="history-main">
+                    <strong>05-11 金融风控专区共创会</strong>
+                    <small>余雪薇 05-11 15:30 · 图文纪要 · 56:43</small>
+                  </span>
+                  <span class="dot-menu"></span>
+                </button>
+                <button class="history-item" type="button" data-title="05-10 周会行动项回顾" data-meta="尹禾 05-10 18:00 · 标准会议纪要 · 31:28">
+                  <span class="file-icon"></span>
+                  <span class="history-main">
+                    <strong>05-10 周会行动项回顾</strong>
+                    <small>尹禾 05-10 18:00 · 标准会议纪要 · 31:28</small>
+                  </span>
+                  <span class="dot-menu"></span>
+                </button>
+                <button class="history-item" type="button" data-title="05-09 用户访谈问题池" data-meta="邵予 05-09 11:40 · 头脑风暴 · 50:12">
+                  <span class="file-icon"></span>
+                  <span class="history-main">
+                    <strong>05-09 用户访谈问题池</strong>
+                    <small>邵予 05-09 11:40 · 头脑风暴 · 50:12</small>
+                  </span>
+                  <span class="dot-menu"></span>
+                </button>
+                <button class="history-item" type="button" data-title="05-08 数据授权运营复盘" data-meta="程砚 05-08 16:10 · 标准会议纪要 · 01:08:06">
+                  <span class="file-icon"></span>
+                  <span class="history-main">
+                    <strong>05-08 数据授权运营复盘</strong>
+                    <small>程砚 05-08 16:10 · 标准会议纪要 · 01:08:06</small>
+                  </span>
+                  <span class="dot-menu"></span>
+                </button>
+                <div class="folder-empty-state" id="folder-empty-state" hidden>
+                  <span class="folder-empty-state__icon" aria-hidden="true"></span>
+                  <strong id="folder-empty-title">该文件夹暂无会议</strong>
+                  <p id="folder-empty-desc">可返回历史记录，长按未归类会议并拖入该文件夹。</p>
+                  <button id="folder-empty-back" type="button">返回历史记录</button>
+                </div>
+              </section>
+
+              <p class="empty-state" id="history-empty">没有找到相关会议</p>
+              <button class="load-more-button panel" id="load-more-history" type="button">查看更多</button>
+
+              <div class="folder-drop-tray" id="folder-drop-tray" aria-hidden="true">
+                <strong>拖到文件夹中完成归类</strong>
+                <div id="folder-drop-targets"></div>
+              </div>
+            </section>
+
+            <section class="app-view" data-view="detail">
+              <header class="detail-header">
+                <button class="back-button" id="detail-back" type="button" aria-label="返回">‹</button>
+                <div class="detail-tools">
+                  <button class="more-button" id="detail-more" type="button" aria-label="更多操作">...</button>
+                </div>
+              </header>
+
+              <section class="detail-card">
+                <div class="detail-title-row">
+                  <div>
+                    <button class="detail-title-button" id="detail-title-button" type="button" aria-label="修改会议标题">
+                      <h3 id="detail-title">05-25 保险科技与AI模型应用</h3>
+                      <span class="title-edit-icon" aria-hidden="true"></span>
+                    </button>
+                    <p id="detail-meta">椰苏 05-29 15:30 · 标准会议纪要 · 44:53</p>
+                  </div>
+                </div>
+
+                <div class="audio-player">
+                  <div class="audio-time">
+                    <span>00:00</span>
+                    <span>1:44:55</span>
+                  </div>
+                  <div class="progress-track">
+                    <span class="progress-value"></span>
+                  </div>
+                  <div class="audio-controls">
+                    <button type="button">15</button>
+                    <button class="play-button" type="button" aria-label="播放"></button>
+                    <button type="button">15</button>
+                    <span>1.0x</span>
+                  </div>
+                </div>
+
+                <div class="tabs" role="tablist" aria-label="纪要详情标签">
+                  <button class="tab-button" type="button" data-detail-tab="transcript">转写</button>
+                  <button class="tab-button tab-button--active" type="button" data-detail-tab="summary">AI纪要</button>
+                </div>
+
+                <div class="detail-panel detail-panel--active" data-panel="summary">
+                  <div class="template-switch template-switch--dropdown">
+                    <button class="template-chip template-chip--active" id="summary-template-trigger" type="button" data-current-template="visual">图文纪要</button>
+                  </div>
+
+                  <div class="summary-loading" id="summary-loading">
+                    <div class="skeleton-card">
+                      <span></span>
+                      <span></span>
+                      <span></span>
+                      <span></span>
+                      <span></span>
+                    </div>
+                    <p>正在转写并生成文字纪要，请稍候…</p>
+                    <div class="ai-question">文字完成后即可阅读，图文纪要的图片将单独生成</div>
+                  </div>
+
+                  <article class="summary-template" data-template-panel="standard">
+                    <div class="summary-section">
+                      <strong>一、会议摘要</strong>
+                      <p>本次会议围绕厦门可信数据空间合作推进展开，重点讨论建设背景、平台架构、关键运营数据、合作模式与下一步行动。</p>
+                    </div>
+                    <div class="summary-section">
+                      <strong>二、会议结论</strong>
+                      <p>各方初步认可通过产业共创专区、私有化专区与独立行业数据空间三类模式推进合作。</p>
+                    </div>
+                  </article>
+
+                  <article class="summary-template" data-template-panel="brainstorm">
+                    <div class="summary-section">
+                      <strong>讨论主题</strong>
+                      <p>AI 模型如何帮助保险业务提升服务效率。</p>
+                    </div>
+                    <div class="summary-section">
+                      <strong>灵感点汇总</strong>
+                      <p>智能核保问答、理赔材料预审、保单知识助手、销售培训陪练。</p>
+                    </div>
+                    <div class="summary-section">
+                      <strong>待验证事项</strong>
+                      <p>知识助手与内部陪练的适用场景、投入成本及效果仍待验证，优先级待确认。</p>
+                    </div>
+                  </article>
+
+                  <article class="summary-template summary-template--active" data-template-panel="visual">
+                    <div class="summary-meta-block">
+                      <p><strong>主题:</strong> 厦门可信数据空间合作推进</p>
+                      <p><strong>时间:</strong> 2026-05-26 15:00:04</p>
+                      <p><strong>参与人:</strong> @余雪薇</p>
+                    </div>
+
+                    <div class="poster-preview">
+                      <button class="poster-tool poster-tool--edit" type="button" aria-label="修改摘要图"></button>
+                      <button class="poster-tool poster-tool--zoom" id="open-poster-preview" type="button" aria-label="放大摘要图"></button>
+                      <div class="poster-scale-frame">
+                        <div class="visual-poster visual-poster--document">
+                          <div class="visual-poster__top">
+                            <strong>厦门可信数据空间合作推进</strong>
+                            <span>以产业共创专区为切入点，共建金融风控等数据应用生态</span>
+                          </div>
+                          <div class="poster-section poster-section--green">
+                            <b>01. 建设背景与定位</b>
+                            <div class="mini-table">
+                              <span>国家数据局全国13个城市试点之一，福建省唯一</span>
+                              <span>厦门信息集团全资子公司厦门大数据公司</span>
+                              <span>厦门市公共数据授权运营中心牌子</span>
+                            </div>
+                          </div>
+                          <div class="poster-section poster-section--blue">
+                            <b>02. 平台架构与能力</b>
+                            <p>八大核心模块，平台底座集成数据采集、汇聚、传输、加工工具，融合区块链与隐私计算技术。</p>
+                          </div>
+                          <div class="poster-section poster-section--orange">
+                            <b>03. 关键运营数据</b>
+                            <div class="metric-grid">
+                              <span>应用场景 130 个</span>
+                              <span>数据产品 1300 个</span>
+                              <span>入驻主体 400 家</span>
+                              <span>企业全景数据 747 亿条</span>
+                            </div>
+                          </div>
+                          <div class="poster-section poster-section--purple">
+                            <b>04. 三大合作模式</b>
+                            <p>产业共创专区、私有化专区空间、独立行业数据空间，并围绕金融风控专区继续细化。</p>
+                          </div>
+                          <div class="poster-section poster-section--teal">
+                            <b>05. 金融风控专区构想</b>
+                            <p>依托公共数据与白鸽模型，打造可复用的金融风控范式。</p>
+                          </div>
+                          <div class="poster-section poster-section--yellow">
+                            <b>06. 合作核心洞察</b>
+                            <p>双方合作本质是技术能力与平台公信力的深度互补。</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <section class="visual-minutes-text">
+                      <h3>厦门城市可信数据空间建设背景</h3>
+                      <div class="minutes-block">
+                        <strong>项目定位与政策支持</strong>
+                        <ul>
+                          <li>厦门城市可信数据空间是国家数据局推动全国一体化数据市场建设的新型基础设施试点，于 2025 年入选全国 13 个城市级试点城市之一，也是福建省唯一试点。</li>
+                          <li>建设主体为厦门信息集团，其全资子公司厦门大数据公司加挂“厦门市公共数据授权运营中心”牌子，负责统筹公共数据对外授权运营工作。</li>
+                        </ul>
+                      </div>
+                      <div class="minutes-block">
+                        <strong>核心目标</strong>
+                        <ul>
+                          <li>构建完整城市数据资源体系，发挥公共数据引领作用，推动公共数据与企业、个人数据融合应用。</li>
+                          <li>打造城市可信数据流通生态，通过建设产业数据专区探索跨域协同运营模式。</li>
+                          <li>推动城市群数字一体化发展，强化与其他城市数据空间互联互通，实现资源高效共享和产品服务协同。</li>
+                        </ul>
+                      </div>
+                      <h3>平台架构与核心能力</h3>
+                      <div class="minutes-block">
+                        <strong>整体架构与模块构成</strong>
+                        <ul>
+                          <li>平台底座集成数据采集、汇聚、传输、加工工具，支持上层行业应用场景，实现全过程可控、可溯源、可审计。</li>
+                        </ul>
+                      </div>
+                    </section>
+                  </article>
+                </div>
+
+                <div class="detail-panel" data-panel="transcript">
+                  <div class="transcript-line">
+                    <span class="speaker-tag speaker-tag--1">1</span>
+                    <p><strong>发言人1</strong> 00:01</p>
+                    <div>传统的五子棋</div>
+                  </div>
+                  <div class="transcript-line">
+                    <span class="speaker-tag speaker-tag--2">2</span>
+                    <p><strong>发言人2</strong> 00:01</p>
+                    <div>就是五颗子连成一条线</div>
+                  </div>
+                  <div class="transcript-line">
+                    <span class="speaker-tag speaker-tag--3">3</span>
+                    <p><strong>发言人3</strong> 00:01</p>
+                    <div>好无趣，好无聊。</div>
+                  </div>
+                  <div class="transcript-line">
+                    <span class="speaker-tag speaker-tag--4">4</span>
+                    <p><strong>发言人4</strong> 00:01</p>
+                    <div>技能五子棋</div>
+                  </div>
+                </div>
+              </section>
+            </section>
+
+	            <section class="app-view" data-view="settings">
+	              <header class="screen-header">
+	                <div>
+	                  <h2>设置</h2>
+	                </div>
+	              </header>
+
+              <section class="settings-stack settings-stack--profile">
+                <div class="settings-profile">
+                  <span class="settings-avatar" aria-hidden="true"></span>
+                  <div class="settings-profile-info">
+                    <strong id="user-nickname-display" data-auto-nickname="true">未设置</strong>
+                    <span id="settings-phone-display">未登录</span>
+                  </div>
+                  <button class="settings-nickname-edit" id="edit-nickname" type="button">修改昵称</button>
+                </div>
+
+                <article hidden class="device-setting-card device-setting-card--unset">
+                  <div class="device-card-top"><strong>设备设置</strong><span class="device-connection-badge device-connection-badge--disconnected" id="device-connection-badge" hidden><i></i>设备未连接</span></div>
+                  <button class="device-card-main" id="open-device-bluetooth" type="button"><div><strong id="device-entry-title">设备名称</strong><p id="device-name-display">白鸽会议记录仪 A01</p></div><span class="device-card-arrow"></span></button>
+                </article>
+
+                <div class="settings-feature-card">
+                  <button class="settings-feature" id="open-voice-library" type="button">
+                    <svg class="settings-feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M3 12h3l2-3 3 6 3-6 2 3h5"/></svg>
+                    <span class="settings-feature-copy"><strong>声纹库</strong><span>管理已录制声纹，用于识别会议发言人</span></span>
+                    <span class="settings-feature-arrow" aria-hidden="true"></span>
+                  </button>
+                  <button class="settings-feature" id="open-hotwords" type="button">
+                    <svg class="settings-feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c1 4-1 5-1 7 2-1 3-2 3-4 4 3 6 6 6 9a8 8 0 0 1-16 0c0-3 2-5 4-7 0 3 1 4 2 4"/><path d="M9 17h.01M15 17h.01"/></svg>
+                    <span class="settings-feature-copy"><strong>热词库</strong><span>自定义人名、地名、专业名词，提高转写准确率</span></span>
+                    <span class="settings-feature-arrow" aria-hidden="true"></span>
+                  </button>
+                </div>
+                <button class="settings-logout" id="logout-account" type="button">退出登录</button>
+              </section>
+	            </section>
+
+            <section hidden class="app-view feature-view bluetooth-native-view" data-view="bluetooth-native">
+              <header class="native-bluetooth-header">
+                <button class="back-button" id="bluetooth-native-back" type="button" aria-label="返回">‹</button>
+                <div>
+                  <p>设备设置</p>
+                  <h2>连接硬件</h2>
+                </div>
+                <span class="hardware-setup-step" id="hardware-setup-step">蓝牙 1/2</span>
+              </header>
+
+              <section class="native-bluetooth-panel">
+                <div class="hardware-progress" aria-label="硬件连接进度">
+                  <span class="hardware-progress__item hardware-progress__item--active" id="progress-bluetooth"><i>1</i>连接蓝牙</span>
+                  <b></b>
+                  <span class="hardware-progress__item" id="progress-wifi"><i>2</i>配置 Wi-Fi</span>
+                </div>
+
+                <section class="hardware-setup-section" id="bluetooth-setup-section">
+                  <div class="hardware-section-heading">
+                    <div>
+                      <h3>选择附近的蓝牙设备</h3>
+                      <p>请确保白鸽硬件设备已开机，并靠近手机。</p>
+                    </div>
+                    <button class="hardware-scan-button" id="scan-bluetooth" type="button">搜索设备</button>
+                  </div>
+
+                  <div class="hardware-search-state" id="bluetooth-search-state">
+                    <span class="hardware-search-illustration hardware-search-illustration--bluetooth" aria-hidden="true"></span>
+                    <strong>搜索附近蓝牙</strong>
+                    <p>点击“搜索设备”查找可连接的白鸽硬件。</p>
+                  </div>
+
+                  <div class="hardware-loading-state" id="bluetooth-loading" hidden>
+                    <span class="hardware-spinner" aria-hidden="true"></span>
+                    <strong>正在搜索附近蓝牙设备</strong>
+                    <p>请保持设备处于开机状态。</p>
+                  </div>
+
+                  <div class="hardware-device-list" id="bluetooth-device-list" hidden>
+                    <article class="native-device-row" data-bluetooth-device data-device-name="白鸽会议记录仪 A01" data-connect-result="success">
+                      <span class="native-device-icon"></span>
+                      <div>
+                        <strong>白鸽会议记录仪 A01</strong>
+                        <p>信号强 · 可连接</p>
+                      </div>
+                      <button class="bluetooth-device-connect" type="button">连接</button>
+                    </article>
+                    <article class="native-device-row" data-bluetooth-device data-device-name="白鸽会议记录仪 Mini" data-connect-result="failed">
+                      <span class="native-device-icon"></span>
+                      <div>
+                        <strong>白鸽会议记录仪 Mini</strong>
+                        <p>信号较弱 · 可连接</p>
+                      </div>
+                      <button class="bluetooth-device-connect" type="button">连接</button>
+                    </article>
+                  </div>
+
+                  <div class="hardware-result-state hardware-result-state--failed" id="bluetooth-failed" hidden>
+                    <span class="hardware-result-icon" aria-hidden="true">!</span>
+                    <strong>蓝牙连接失败</strong>
+                    <p>请确认设备未被其他手机占用，并靠近手机后重试。</p>
+                    <button id="retry-bluetooth" type="button">重新搜索</button>
+                  </div>
+                </section>
+
+                <section class="hardware-setup-section" id="wifi-setup-section" hidden>
+                  <div class="hardware-section-heading">
+                    <div>
+                      <h3>选择附近的 Wi-Fi</h3>
+                      <p id="bluetooth-connected-summary">蓝牙已连接，请继续为硬件配置网络。</p>
+                    </div>
+                    <button class="hardware-scan-button" id="scan-wifi" type="button">搜索 Wi-Fi</button>
+                  </div>
+
+                  <div class="hardware-search-state" id="wifi-search-state">
+                    <span class="hardware-search-illustration hardware-search-illustration--wifi" aria-hidden="true"></span>
+                    <strong>搜索附近 Wi-Fi</strong>
+                    <p>选择硬件需要连接的无线网络。</p>
+                  </div>
+
+                  <div class="hardware-loading-state" id="wifi-loading" hidden>
+                    <span class="hardware-spinner" aria-hidden="true"></span>
+                    <strong>正在搜索附近 Wi-Fi</strong>
+                    <p>请稍候，正在获取无线网络列表。</p>
+                  </div>
+
+                  <div class="wifi-network-list" id="wifi-network-list" hidden>
+                    <button class="wifi-network-row" type="button" data-wifi-name="BAIGE-Office-5G" data-signal="strong">
+                      <span class="wifi-signal-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+                      <span><strong>BAIGE-Office-5G</strong><small>信号强 · 已加密</small></span>
+                      <b>›</b>
+                    </button>
+                    <button class="wifi-network-row" type="button" data-wifi-name="MeetingRoom-2.4G" data-signal="medium">
+                      <span class="wifi-signal-icon wifi-signal-icon--medium" aria-hidden="true"><i></i><i></i><i></i></span>
+                      <span><strong>MeetingRoom-2.4G</strong><small>信号良好 · 已加密</small></span>
+                      <b>›</b>
+                    </button>
+                    <button class="wifi-network-row" type="button" data-wifi-name="BAIGE-Guest" data-signal="weak">
+                      <span class="wifi-signal-icon wifi-signal-icon--weak" aria-hidden="true"><i></i><i></i><i></i></span>
+                      <span><strong>BAIGE-Guest</strong><small>信号较弱 · 已加密</small></span>
+                      <b>›</b>
+                    </button>
+                  </div>
+
+                  <div class="wifi-password-card" id="wifi-password-card" hidden>
+                    <div class="wifi-selected-network">
+                      <span class="wifi-signal-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+                      <div><small>已选择 Wi-Fi</small><strong id="selected-wifi-name">BAIGE-Office-5G</strong></div>
+                      <button id="change-wifi" type="button">更换</button>
+                    </div>
+                    <label class="wifi-password-field">
+                      <span>Wi-Fi 密码</span>
+                      <input id="wifi-password" type="password" placeholder="请输入 Wi-Fi 密码" autocomplete="off" />
+                    </label>
+                    <p class="wifi-password-error" id="wifi-password-error"></p>
+                    <button class="wifi-configure-button" id="configure-wifi" type="button">开始配置</button>
+                  </div>
+
+                  <div class="hardware-loading-state" id="wifi-configuring" hidden>
+                    <span class="hardware-spinner" aria-hidden="true"></span>
+                    <strong>正在配置 Wi-Fi</strong>
+                    <p>正在将网络信息安全发送至硬件设备。</p>
+                  </div>
+
+                  <div class="hardware-result-state hardware-result-state--success" id="wifi-success" hidden>
+                    <span class="hardware-result-icon" aria-hidden="true">✓</span>
+                    <strong>硬件连接配置成功</strong>
+                    <p>蓝牙和 Wi-Fi 均已配置完成，请点击左上角返回设置首页。</p>
+                  </div>
+                </section>
+              </section>
+            </section>
+
+            <section class="app-view feature-view" data-view="voice-library">
+              <header class="detail-header">
+                <button class="back-button" id="voice-library-back" type="button" aria-label="返回">‹</button>
+                <h2>企业声纹库</h2>
+                <span class="header-spacer"></span>
+              </header>
+
+              <section class="voice-list" id="voice-list">
+	                <article class="voice-card panel" data-voice-card data-voice-duration="9">
+	                  <div>
+	                    <strong>余雪薇</strong>
+	                    <p>已录制 · 00:09 · 2026-06-30</p>
+	                  </div>
+	                  <div class="voice-card-actions">
+	                    <button class="edit-voice" type="button">编辑</button>
+	                    <button class="delete-voice" type="button">删除</button>
+	                  </div>
+	                </article>
+	                <article class="voice-card panel" data-voice-card data-voice-duration="12">
+	                  <div>
+	                    <strong>林舟</strong>
+	                    <p>已录制 · 00:12 · 2026-06-26</p>
+	                  </div>
+	                  <div class="voice-card-actions">
+	                    <button class="edit-voice" type="button">编辑</button>
+	                    <button class="delete-voice" type="button">删除</button>
+	                  </div>
+	                </article>
+	              </section>
+
+              <p class="empty-state" id="voice-empty">暂无声纹，添加后可在会议纪要中区分发言人。</p>
+              <button class="bottom-primary-button" id="add-voice" type="button">新增声纹</button>
+            </section>
+
+	            <section class="app-view feature-view voice-create-view" data-view="voice-create">
+	              <header class="detail-header">
+	                <button class="back-button" id="voice-create-back" type="button" aria-label="返回">‹</button>
+	                <h2 id="voice-create-title">声纹采集</h2>
+	                <span class="header-spacer"></span>
+	              </header>
+
+              <section class="voice-name-card panel">
+                <label class="name-input name-input--flat">
+                  <span>声纹姓名</span>
+                  <input id="voice-name-input" type="text" maxlength="12" placeholder="请输入姓名" aria-label="声纹姓名" />
+                </label>
+              </section>
+
+              <section class="voice-script-card">
+                <p>请在安静环境下，点击“开始”后朗读下方文字</p>
+                <div class="script-box">
+                  <p>朗读这段文字的过程中，如果出现读错的情况，并不会影响声纹采集的质量，继续以正常语速完成朗读即可。朗读完后，点击“停止”按钮，声纹将在 5 秒左右完成采集。如果采集失败，会提示错误原因，可以根据提示重新采集。</p>
+                  <p>我的声纹采集成功后，妙记中将能正确展示我在会议室的发言，这将对妙记的可读性和正确性起到很大作用。</p>
+                </div>
+              </section>
+
+              <section class="voice-recorder-card panel">
+                <div class="voice-wave" aria-hidden="true"><span></span><span></span><span></span><b id="voice-record-time">00:00</b><span></span><span></span><span></span></div>
+                <div class="voice-record-actions">
+	                  <button class="voice-side-button" id="voice-rerecord" type="button"><span>↻</span>重录</button>
+	                  <button class="voice-main-button" id="voice-record-toggle" type="button" data-state="idle" aria-label="开始录音"><span></span></button>
+	                  <button class="voice-side-button" id="voice-submit" type="button"><span>✓</span><b id="voice-submit-label">提交</b></button>
+	                </div>
+                <p class="voice-record-tip" id="voice-record-tip">点击开始录音</p>
+              </section>
+            </section>
+
+            <section class="app-view feature-view hotword-view" data-view="hotwords">
+              <header class="detail-header">
+                <button class="back-button" id="hotwords-back" type="button" aria-label="返回">‹</button>
+                <h2>自定义热词</h2>
+                <span class="header-spacer"></span>
+              </header>
+
+              <section class="hotword-empty" id="hotword-empty">
+                <div class="hotword-illustration" aria-hidden="true"></div>
+                <p>添加常用词汇（如人名、地名、专业名词等），AI 将优先识别这些词，提高转写准确率。</p>
+              </section>
+
+              <section class="hotword-content" id="hotword-content" hidden>
+                <section class="search-row hotword-search panel">
+                  <input id="hotword-search" type="search" placeholder="搜索热词" aria-label="搜索热词" />
+                  <button class="search-button" type="button">搜</button>
+                </section>
+                <section class="hotword-list-card panel" id="hotword-list-card">
+                  <p class="hotword-label">热词</p>
+                  <div class="hotword-list" id="hotword-list"></div>
+                </section>
+                <p class="empty-state" id="hotword-no-result">没有找到相关热词</p>
+              </section>
+              <button class="bottom-primary-button" id="add-hotword" type="button">添加</button>
+            </section>
+
+            <button class="history-ai-fab" id="history-ai-fab" type="button" aria-label="打开青鸾大模型">
+              <img src="assets/qingluan-avatar.jpg" alt="" />
+              <span class="history-ai-fab__pulse" aria-hidden="true"></span>
+            </button>
+
+            <nav class="bottom-nav bottom-nav--hidden panel" aria-label="底部导航">
+              <button class="nav-item nav-item--active" type="button" data-target="home">
+                <span class="nav-icon nav-icon--home"></span>
+                首页
+              </button>
+              <button class="nav-item" type="button" data-target="history">
+                <span class="nav-icon nav-icon--history"></span>
+                历史
+              </button>
+              <button class="nav-item" type="button" data-target="settings">
+                <span class="nav-icon nav-icon--settings"></span>
+                设置
+              </button>
+            </nav>
+
+            <section class="template-modal" id="template-modal" aria-hidden="true">
+              <div class="modal-scrim" id="modal-close"></div>
+              <div class="modal-sheet panel">
+                <div class="modal-handle"></div>
+                <h3>选择纪要模板</h3>
+                <p>默认使用标准会议纪要，确认后生成会议报告。</p>
+                <div class="modal-template-list">
+                  <button class="modal-template modal-template--active" type="button" data-template-choice="standard">
+                    <strong>标准会议纪要</strong>
+                    <span>摘要、议题、结论、待办、风险</span>
+                  </button>
+                  <button class="modal-template" type="button" data-template-choice="brainstorm">
+                    <strong>头脑风暴</strong>
+                    <span>创意观点、不同意见与待验证事项</span>
+                  </button>
+                  <button class="modal-template" type="button" data-template-choice="visual">
+                    <strong>图文纪要</strong>
+                    <span>会议概括图与详细文字纪要</span>
+                  </button>
+                </div>
+                <button class="confirm-button" id="confirm-template" type="button">确认生成</button>
+              </div>
+            </section>
+
+            <section class="summary-template-modal" id="summary-template-modal" aria-hidden="true">
+              <div class="modal-scrim" id="summary-template-close"></div>
+              <div class="modal-sheet panel">
+                <div class="modal-handle"></div>
+                <h3>切换纪要模板</h3>
+                <p>不同模板的内容分别保存，已生成的模板可直接查看。</p>
+                <div class="modal-template-list">
+                  <button class="modal-template summary-template-option" type="button" data-summary-template="standard">
+                    <strong>标准会议纪要</strong>
+                    <span>摘要、结论、待办和风险点</span>
+                  </button>
+                  <button class="modal-template summary-template-option" type="button" data-summary-template="visual">
+                    <strong>图文纪要</strong>
+                    <span>摘要长图 + 文字版会议纪要</span>
+                  </button>
+                  <button class="modal-template summary-template-option" type="button" data-summary-template="brainstorm">
+                    <strong>头脑风暴</strong>
+                    <span>创意观点、不同意见与待验证事项</span>
+                  </button>
+                </div>
+                <button class="confirm-button" id="confirm-summary-template" type="button">确认切换</button>
+              </div>
+            </section>
+
+            <section class="poster-modal" id="poster-modal" aria-hidden="true">
+              <div class="modal-scrim" id="poster-modal-close"></div>
+              <div class="poster-modal-sheet">
+                <button class="poster-close-button" id="poster-close-button" type="button">关闭</button>
+                <div class="visual-poster visual-poster--document visual-poster--large">
+                  <div class="visual-poster__top">
+                    <strong>厦门可信数据空间合作推进</strong>
+                    <span>以产业共创专区为切入点，共建金融风控等数据应用生态</span>
+                  </div>
+                  <div class="poster-section poster-section--green">
+                    <b>01. 建设背景与定位</b>
+                    <div class="mini-table">
+                      <span>国家数据局全国13个城市试点之一，福建省唯一</span>
+                      <span>厦门信息集团全资子公司厦门大数据公司</span>
+                      <span>厦门市公共数据授权运营中心牌子</span>
+                    </div>
+                  </div>
+                  <div class="poster-section poster-section--blue">
+                    <b>02. 平台架构与能力</b>
+                    <p>八大核心模块，平台底座集成数据采集、汇聚、传输、加工工具，融合区块链与隐私计算技术。</p>
+                  </div>
+                  <div class="poster-section poster-section--orange">
+                    <b>03. 关键运营数据</b>
+                    <div class="metric-grid">
+                      <span>应用场景 130 个</span>
+                      <span>数据产品 1300 个</span>
+                      <span>入驻主体 400 家</span>
+                      <span>企业全景数据 747 亿条</span>
+                    </div>
+                  </div>
+                  <div class="poster-section poster-section--purple">
+                    <b>04. 三大合作模式</b>
+                    <p>产业共创专区、私有化专区空间、独立行业数据空间，并围绕金融风控专区继续细化。</p>
+                  </div>
+                  <div class="poster-section poster-section--teal">
+                    <b>05. 金融风控专区构想</b>
+                    <p>依托公共数据与白鸽模型，打造可复用的金融风控范式。</p>
+                  </div>
+                  <div class="poster-section poster-section--yellow">
+                    <b>06. 合作核心洞察</b>
+                    <p>双方合作本质是技术能力与平台公信力的深度互补。</p>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+	            <section class="voice-delete-modal" id="voice-delete-modal" aria-hidden="true">
+	              <div class="modal-scrim" id="voice-delete-cancel-scrim"></div>
+	              <div class="modal-sheet panel">
+	                <div class="modal-handle"></div>
+	                <h3>删除声纹</h3>
+                <p>确认删除“<span id="voice-delete-name">该声纹</span>”吗？删除后会议中将不再使用该声纹识别发言人。</p>
+                <div class="hotword-modal-actions">
+                  <button class="secondary-button" id="voice-delete-cancel" type="button">取消</button>
+                  <button class="danger-button" id="voice-delete-confirm" type="button">删除</button>
+	                </div>
+	              </div>
+	            </section>
+
+	            <section class="logout-modal" id="logout-modal" aria-hidden="true">
+	              <div class="modal-scrim" id="logout-cancel-scrim"></div>
+	              <div class="modal-sheet panel">
+	                <div class="modal-handle"></div>
+	                <h3>退出登录</h3>
+	                <p>确认退出当前账号吗？退出后需要重新使用手机号验证码登录。</p>
+	                <div class="hotword-modal-actions">
+	                  <button class="secondary-button" id="logout-cancel" type="button">取消</button>
+	                  <button class="danger-button" id="logout-confirm" type="button">退出登录</button>
+	                </div>
+	              </div>
+	            </section>
+
+	            <section class="record-device-modal" id="record-device-modal" aria-hidden="true" hidden>
+	              <div class="record-device-scrim"></div>
+	              <div class="record-device-dialog" role="alertdialog" aria-modal="true" aria-labelledby="record-device-title" aria-describedby="record-device-description">
+	                <h3 id="record-device-title">未连接</h3>
+	                <p id="record-device-description">当前无法通过设备发起录音，请确保设备已正确连接</p>
+	                <div class="record-device-actions">
+	                  <button class="record-device-cancel" id="record-device-cancel" type="button">取消</button>
+	                  <button class="record-device-phone" id="record-device-phone" type="button">手机发起记录</button>
+	                </div>
+	              </div>
+	            </section>
+
+	            <section class="hotword-modal" id="hotword-modal" aria-hidden="true">
+              <div class="modal-scrim" id="hotword-modal-close"></div>
+              <div class="modal-sheet panel">
+                <div class="modal-handle"></div>
+                <h3>添加热词</h3>
+                <p>支持批量输入，词与词之间用逗号或空格隔开。</p>
+                <label class="hotword-input">
+                  <textarea id="hotword-input" rows="3" placeholder="例如：TPA、可信数据空间、金融风控专区"></textarea>
+                </label>
+                <div class="hotword-modal-actions">
+                  <button class="secondary-button" id="hotword-cancel" type="button">取消</button>
+                  <button class="confirm-button" id="hotword-save" type="button">保存</button>
+                </div>
+	              </div>
+	            </section>
+
+	            <section class="setting-edit-modal" id="setting-edit-modal" aria-hidden="true">
+	              <div class="modal-scrim" id="setting-edit-close"></div>
+	              <div class="modal-sheet panel">
+	                <div class="modal-handle"></div>
+	                <h3 id="setting-edit-title">修改信息</h3>
+	                <label class="hotword-input">
+	                  <input id="setting-edit-input" type="text" maxlength="20" placeholder="请输入" />
+	                </label>
+	                <div class="hotword-modal-actions">
+	                  <button class="secondary-button" id="setting-edit-cancel" type="button">取消</button>
+	                  <button class="confirm-button" id="setting-edit-confirm" type="button">确认</button>
+	                </div>
+	              </div>
+	            </section>
+
+	            <section class="rename-meeting-modal" id="rename-meeting-modal" aria-hidden="true">
+	              <div class="modal-scrim" id="rename-meeting-close"></div>
+	              <div class="modal-sheet panel">
+	                <div class="modal-handle"></div>
+	                <h3>修改会议标题</h3>
+	                <p>重命名后，历史列表和会议详情会同步更新。</p>
+	                <label class="hotword-input">
+	                  <input id="rename-meeting-input" type="text" maxlength="50" placeholder="请输入会议标题" />
+	                </label>
+	                <div class="hotword-modal-actions">
+	                  <button class="secondary-button" id="rename-meeting-cancel" type="button">取消</button>
+	                  <button class="confirm-button" id="rename-meeting-confirm" type="button">确认</button>
+	                </div>
+	              </div>
+	            </section>
+
+	            <section class="folder-edit-modal" id="folder-edit-modal" aria-hidden="true">
+	              <div class="modal-scrim" id="folder-edit-close"></div>
+	              <div class="modal-sheet panel">
+	                <div class="modal-handle"></div>
+	                <h3 id="folder-edit-title">新建文件夹</h3>
+	                <p>用于归类历史录音和会议纪要。</p>
+	                <label class="hotword-input">
+	                  <input id="folder-name-input" type="text" maxlength="24" placeholder="请输入文件夹名称" />
+	                </label>
+	                <div class="hotword-modal-actions">
+	                  <button class="secondary-button" id="folder-edit-cancel" type="button">取消</button>
+	                  <button class="confirm-button" id="folder-edit-confirm" type="button">确认</button>
+	                </div>
+	              </div>
+	            </section>
+
+	            <section class="folder-delete-modal" id="folder-delete-modal" aria-hidden="true">
+	              <div class="modal-scrim" id="folder-delete-close"></div>
+	              <div class="modal-sheet panel" role="alertdialog" aria-modal="true" aria-labelledby="folder-delete-title" aria-describedby="folder-delete-description">
+	                <div class="modal-handle"></div>
+	                <h3 id="folder-delete-title">删除文件夹</h3>
+	                <p id="folder-delete-description">确定删除该文件夹吗？文件夹内的所有会议记录将一并删除，删除后不可恢复。</p>
+	                <div class="hotword-modal-actions">
+	                  <button class="secondary-button" id="folder-delete-cancel" type="button">取消</button>
+	                  <button class="danger-button" id="folder-delete-confirm" type="button">确认删除</button>
+	                </div>
+	              </div>
+	            </section>
+
+	            <section class="move-meeting-modal" id="move-meeting-modal" aria-hidden="true">
+	              <div class="modal-scrim" id="move-meeting-close"></div>
+	              <div class="modal-sheet panel">
+	                <div class="modal-handle"></div>
+	                <h3>移动到文件夹</h3>
+	                <p id="move-meeting-title">请选择目标文件夹。</p>
+	                <div class="move-folder-list" id="move-folder-list"></div>
+	              </div>
+	            </section>
+
+	            <section class="history-more-modal" id="history-more-modal" aria-hidden="true">
+	              <div class="modal-scrim" id="history-more-close"></div>
+	              <div class="modal-sheet panel">
+	                <div class="modal-handle"></div>
+	                <h3>更多操作</h3>
+	                <p id="history-more-title">请选择要执行的操作。</p>
+	                <div class="detail-action-list">
+	                  <button class="detail-action-item" id="history-more-move" type="button">
+	                    <strong>移动到文件夹</strong>
+	                    <span>将会议归类到指定文件夹</span>
+	                  </button>
+	                  <button class="detail-action-item" id="history-more-edit" type="button">
+	                    <strong>编辑</strong>
+	                    <span>编辑标题、时间、参与人和 AI 纪要内容</span>
+	                  </button>
+	                  <button class="detail-action-item" id="history-more-export" type="button">
+	                    <strong>导出</strong>
+	                    <span>选择音频或会议纪要导出</span>
+	                  </button>
+	                  <button class="detail-action-item detail-action-item--danger" id="history-more-delete" type="button">
+	                    <strong>删除</strong>
+	                    <span>删除此会议记录，删除后不可恢复</span>
+	                  </button>
+	                </div>
+	              </div>
+	            </section>
+
+	            <section class="folder-ai-modal" id="folder-ai-modal" aria-hidden="true">
+	              <div class="folder-ai-drawer" role="dialog" aria-modal="true" aria-labelledby="folder-ai-title">
+	                <header class="folder-ai-header">
+	                  <button class="folder-ai-back" id="folder-ai-back" type="button" aria-label="关闭青鸾大模型">‹</button>
+	                  <div>
+	                    <h3 id="folder-ai-title">青鸾大模型</h3>
+	                    <span class="folder-ai-scope" id="folder-ai-scope">问询范围：全部会议</span>
+	                  </div>
+	                  <button class="folder-ai-more" id="folder-ai-more" type="button">更多</button>
+	                </header>
+
+	                <div class="folder-ai-conversation" id="folder-ai-conversation">
+	                  <section class="folder-ai-hero">
+	                    <img class="folder-ai-character" src="assets/qingluan-avatar.jpg" alt="青鸾人物助手形象" />
+	                    <div class="folder-ai-greeting">
+	                      <strong>嗨，我是青鸾，</strong>
+	                      <p>有什么我可以帮你的吗？</p>
+	                    </div>
+	                  </section>
+	                  <div class="folder-ai-suggestions">
+	                    <button type="button">
+	                      <i class="ai-suggestion-icon ai-suggestion-icon--todo" aria-hidden="true"></i>
+	                      <span><strong>我的待办事项有哪些</strong><small>汇总会议中的负责人、时间和行动项</small></span>
+	                    </button>
+	                    <button type="button">
+	                      <i class="ai-suggestion-icon ai-suggestion-icon--focus" aria-hidden="true"></i>
+	                      <span><strong>这周会议有哪些重点信息</strong><small>提炼本周结论、风险和关键进展</small></span>
+	                    </button>
+	                    <button type="button">
+	                      <i class="ai-suggestion-icon ai-suggestion-icon--compare" aria-hidden="true"></i>
+	                      <span><strong>根据我的描述，帮我比对不同会议</strong><small>从多场会议中找出共同点和差异</small></span>
+	                    </button>
+	                  </div>
+	                  <div class="folder-ai-messages" id="folder-ai-messages" aria-live="polite"></div>
+	                </div>
+
+	                <div class="folder-ai-bottom">
+	                  <div class="folder-ai-input" id="folder-ai-input-shell">
+	                    <button class="folder-ai-mode" id="folder-ai-mode" type="button" aria-label="切换到语音输入">
+	                      <svg class="folder-ai-mode__icon folder-ai-mode__icon--mic" viewBox="0 0 24 24" aria-hidden="true">
+	                        <rect x="8" y="3" width="8" height="12" rx="4"></rect>
+	                        <path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M9 21h6"></path>
+	                      </svg>
+	                      <svg class="folder-ai-mode__icon folder-ai-mode__icon--keyboard" viewBox="0 0 24 24" aria-hidden="true">
+	                        <rect x="3" y="5" width="18" height="14" rx="3"></rect>
+	                        <path d="M7 9h1M11.5 9h1M16 9h1M7 13h1M11.5 13h1M16 13h1M8 16h8"></path>
+	                      </svg>
+	                    </button>
+	                    <input id="folder-ai-input" type="text" placeholder="发消息或按住说话" />
+	                    <button class="folder-ai-hold" id="folder-ai-hold" type="button" hidden>按住说话</button>
+	                    <button id="folder-ai-send" type="button" aria-label="发送问题">
+	                      <svg viewBox="0 0 24 24" aria-hidden="true">
+	                        <path d="M21 3 9.7 14.3M21 3l-6.8 18-4.5-6.7L3 9.8 21 3Z"></path>
+	                      </svg>
+	                    </button>
+	                  </div>
+	                  <small>AI 内容仅供参考，请结合原始会议纪要核对</small>
+	                </div>
+	              </div>
+
+	              <div class="ai-session-drawer" id="ai-session-drawer" aria-hidden="true">
+	                <button class="ai-session-scrim" id="ai-session-scrim" type="button" aria-label="关闭会话管理"></button>
+	                <aside class="ai-session-panel" aria-labelledby="ai-session-title">
+	                  <header class="ai-session-header">
+	                    <div>
+	                      <span>会话管理</span>
+	                      <h3 id="ai-session-title">青鸾大模型</h3>
+	                    </div>
+	                    <button id="ai-session-close" type="button" aria-label="关闭">×</button>
+	                  </header>
+
+	                  <div class="ai-session-menu" id="ai-session-menu">
+	                    <button class="ai-session-action" id="ai-session-create" type="button">
+	                      <i class="ai-session-action__icon ai-session-action__icon--new" aria-hidden="true"></i>
+	                      <span><strong>新建会话</strong><small>清空当前内容，开始新的会议问询</small></span>
+	                      <b aria-hidden="true">›</b>
+	                    </button>
+	                    <section class="ai-session-history" id="ai-session-history">
+	                      <div class="ai-session-history__heading">
+	                        <strong>历史会话</strong>
+	                        <span>选择会话可查看之前的聊天记录</span>
+	                      </div>
+	                      <div class="ai-session-history__list" id="ai-session-history-list"></div>
+	                    </section>
+	                  </div>
+	                </aside>
+	              </div>
+	            </section>
+
+	            <section class="detail-more-modal" id="detail-more-modal" aria-hidden="true">
+	              <div class="modal-scrim" id="detail-more-close"></div>
+	              <div class="modal-sheet panel">
+	                <div class="modal-handle"></div>
+	                <h3>更多操作</h3>
+	                <div class="detail-action-list">
+	                  <button class="detail-action-item" id="detail-edit-open" type="button">
+	                    <strong>编辑</strong>
+	                    <span>编辑标题、时间、参与人和 AI 纪要内容</span>
+	                  </button>
+	                  <button class="detail-action-item" id="detail-share-open" type="button"><strong>分享</strong><span>选择分享和抄送的内部同事</span></button>
+	                  <button class="detail-action-item" id="detail-export-open" type="button">
+	                    <strong>导出</strong>
+	                    <span>选择音频或会议纪要导出</span>
+	                  </button>
+	                  <button class="detail-action-item detail-action-item--danger" id="detail-delete-open" type="button">
+	                    <strong>删除</strong>
+	                    <span>删除此会议记录，删除后不可恢复</span>
+	                  </button>
+	                </div>
+	              </div>
+	            </section>
+
+	            <section class="export-format-modal" id="export-format-modal" aria-hidden="true">
+	              <div class="modal-scrim" id="export-format-close"></div>
+	              <div class="modal-sheet panel">
+	                <div class="modal-handle"></div>
+	                <h3>选择导出格式</h3>
+	                <p>导出内容包含会议标题、时间、参与人、AI 纪要全文和摘要图。</p>
+	                <div class="detail-action-list">
+	                  <button class="detail-action-item" id="export-word" type="button">
+	                    <strong>Word 格式</strong>
+	                    <span>适合继续编辑和归档</span>
+	                  </button>
+	                  <button class="detail-action-item" id="export-pdf" type="button">
+	                    <strong>PDF 格式</strong>
+	                    <span>适合发送、打印和固定版式阅读</span>
+	                  </button>
+	                </div>
+	                <button class="secondary-button export-cancel-button" id="export-format-cancel" type="button">取消</button>
+	              </div>
+	            </section>
+
+	            <section class="detail-edit-modal" id="detail-edit-modal" aria-hidden="true">
+	              <div class="modal-scrim" id="detail-edit-close"></div>
+	              <div class="modal-sheet detail-edit-sheet panel">
+	                <div class="modal-handle"></div>
+	                <h3>编辑会议纪要</h3>
+	                <div class="detail-edit-body">
+	                  <label class="edit-field">
+	                    <span>会议标题</span>
+	                    <input id="edit-meeting-title" type="text" maxlength="50" placeholder="请输入会议标题" />
+	                  </label>
+	                  <label class="edit-field">
+	                    <span>会议时间</span>
+	                    <input id="edit-meeting-time" type="datetime-local" />
+	                  </label>
+	                  <label class="edit-field">
+	                    <span>参与人</span>
+	                    <input id="edit-meeting-participants" type="text" placeholder="多人用逗号分隔" />
+	                  </label>
+	                  <div class="edit-section-list" id="edit-section-list"></div>
+	                </div>
+	                <div class="hotword-modal-actions">
+	                  <button class="secondary-button" id="detail-edit-cancel" type="button">取消</button>
+	                  <button class="confirm-button" id="detail-edit-save" type="button">保存</button>
+	                </div>
+	              </div>
+	            </section>
+
+	            <section class="delete-meeting-modal" id="delete-meeting-modal" aria-hidden="true">
+	              <div class="modal-scrim" id="delete-meeting-cancel-scrim"></div>
+	              <div class="modal-sheet panel">
+	                <div class="modal-handle"></div>
+	                <h3>删除确认</h3>
+	                <p>确定删除此会议记录？删除后不可恢复</p>
+	                <div class="hotword-modal-actions">
+	                  <button class="secondary-button" id="delete-meeting-cancel" type="button">取消</button>
+	                  <button class="danger-button" id="delete-meeting-confirm" type="button">确认删除</button>
+	                </div>
+	              </div>
+	            </section>
+
+	            <div class="export-toast" id="export-toast" aria-live="polite"></div>
+	          </div>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      const navItems = document.querySelectorAll(".nav-item");
+      const views = document.querySelectorAll(".app-view");
+      const bottomNav = document.querySelector(".bottom-nav");
+      const detailBack = document.querySelector("#detail-back");
+      const detailMoreButton = document.querySelector("#detail-more");
+      const detailTitleButton = document.querySelector("#detail-title-button");
+      const detailTitle = document.querySelector("#detail-title");
+      const detailMeta = document.querySelector("#detail-meta");
+      const renameMeetingModal = document.querySelector("#rename-meeting-modal");
+      const renameMeetingInput = document.querySelector("#rename-meeting-input");
+      const renameMeetingConfirm = document.querySelector("#rename-meeting-confirm");
+      const detailMoreModal = document.querySelector("#detail-more-modal");
+      const detailEditModal = document.querySelector("#detail-edit-modal");
+      const deleteMeetingModal = document.querySelector("#delete-meeting-modal");
+      const exportFormatModal = document.querySelector("#export-format-modal");
+      const exportToast = document.querySelector("#export-toast");
+      const editMeetingTitle = document.querySelector("#edit-meeting-title");
+      const editMeetingTime = document.querySelector("#edit-meeting-time");
+      const editMeetingParticipants = document.querySelector("#edit-meeting-participants");
+      const editSectionList = document.querySelector("#edit-section-list");
+      let previousView = "home";
+      let selectedTemplate = "standard";
+      let activeHistoryItem = null;
+      let activeEditSections = [];
+
+      const fullScreenViews = new Set(["login", "detail", "bluetooth-native", "voice-library", "voice-create", "hotwords"]);
+      const mainViews = new Set(["home", "history", "settings"]);
+
+      function showView(target, options = {}) {
+        views.forEach((view) => view.classList.remove("app-view--active"));
+        document.querySelector(`[data-view="${target}"]`).classList.add("app-view--active");
+        bottomNav.classList.toggle("bottom-nav--hidden", fullScreenViews.has(target));
+        document.querySelector("#history-ai-fab")?.classList.toggle("history-ai-fab--visible", target === "history");
+
+        if (target !== "history") {
+          const aiModal = document.querySelector("#folder-ai-modal");
+          aiModal?.classList.remove("folder-ai-modal--open");
+          aiModal?.setAttribute("aria-hidden", "true");
+        }
+
+        if (mainViews.has(target)) {
+          navItems.forEach((button) => {
+            button.classList.toggle("nav-item--active", button.dataset.target === target);
+          });
+        }
+
+        if (options.from) {
+          previousView = options.from;
+        }
+      }
+
+      const loginPhone = document.querySelector("#login-phone");
+      const loginCode = document.querySelector("#login-code");
+	      const sendCode = document.querySelector("#send-code");
+	      const loginSubmit = document.querySelector("#login-submit");
+	      const loginHint = document.querySelector("#login-hint");
+	      const userNicknameDisplay = document.querySelector("#user-nickname-display");
+	      const deviceNameDisplay = document.querySelector("#device-name-display");
+	      const deviceEntryTitle = document.querySelector("#device-entry-title");
+	      const deviceSettingCard = document.querySelector(".device-setting-card");
+	      const deviceConnectionBadge = document.querySelector("#device-connection-badge");
+	      const homeDeviceStatus = document.querySelector("#device-status");
+	      const editNickname = document.querySelector("#edit-nickname");
+	      const openDeviceBluetoothButton = document.querySelector("#open-device-bluetooth");
+	      const settingEditModal = document.querySelector("#setting-edit-modal");
+	      const settingEditTitle = document.querySelector("#setting-edit-title");
+	      const settingEditInput = document.querySelector("#setting-edit-input");
+	      const settingEditConfirm = document.querySelector("#setting-edit-confirm");
+	      const logoutAccount = document.querySelector("#logout-account");
+	      const logoutModal = document.querySelector("#logout-modal");
+	      const bluetoothNativeBack = document.querySelector("#bluetooth-native-back");
+	      const hardwareSetupStep = document.querySelector("#hardware-setup-step");
+	      const progressBluetooth = document.querySelector("#progress-bluetooth");
+	      const progressWifi = document.querySelector("#progress-wifi");
+	      const bluetoothSetupSection = document.querySelector("#bluetooth-setup-section");
+	      const wifiSetupSection = document.querySelector("#wifi-setup-section");
+	      const scanBluetooth = document.querySelector("#scan-bluetooth");
+	      const bluetoothSearchState = document.querySelector("#bluetooth-search-state");
+	      const bluetoothLoading = document.querySelector("#bluetooth-loading");
+	      const bluetoothDeviceList = document.querySelector("#bluetooth-device-list");
+	      const bluetoothFailed = document.querySelector("#bluetooth-failed");
+	      const scanWifi = document.querySelector("#scan-wifi");
+	      const wifiSearchState = document.querySelector("#wifi-search-state");
+	      const wifiLoading = document.querySelector("#wifi-loading");
+	      const wifiNetworkList = document.querySelector("#wifi-network-list");
+	      const wifiPasswordCard = document.querySelector("#wifi-password-card");
+	      const selectedWifiNameDisplay = document.querySelector("#selected-wifi-name");
+	      const wifiPassword = document.querySelector("#wifi-password");
+	      const wifiPasswordError = document.querySelector("#wifi-password-error");
+	      const wifiConfiguring = document.querySelector("#wifi-configuring");
+	      const wifiSuccess = document.querySelector("#wifi-success");
+	      let settingEditTarget = null;
+	      let deviceConnectionState = "disconnected";
+	      let bluetoothConnected = false;
+	      let bluetoothReturnView = "settings";
+	      let selectedBluetoothDevice = "";
+	      let selectedWifiName = "";
+
+      function maskPhone(phone) {
+        return phone.replace(/^(\d{3})\d{4}(\d{4})$/, "$1****$2");
+      }
+
+      loginPhone.addEventListener("input", () => {
+        loginPhone.value = loginPhone.value.replace(/\D/g, "").slice(0, 11);
+      });
+
+      loginCode.addEventListener("input", () => {
+        loginCode.value = loginCode.value.replace(/\D/g, "").slice(0, 6);
+      });
+
+	      sendCode.addEventListener("click", () => {
+        if (!/^1\d{10}$/.test(loginPhone.value)) {
+          loginHint.textContent = "请输入 11 位手机号后获取验证码。";
+          loginHint.classList.add("login-hint--error");
+          return;
+        }
+
+        let seconds = 30;
+        sendCode.disabled = true;
+        loginHint.textContent = "演示验证码为 123456，未接入短信服务。";
+        loginHint.classList.remove("login-hint--error");
+        sendCode.textContent = `${seconds}s`;
+        window.clearInterval(sendCode.timer);
+        sendCode.timer = window.setInterval(() => {
+          seconds -= 1;
+          sendCode.textContent = seconds > 0 ? `${seconds}s` : "重新获取";
+          if (seconds <= 0) {
+            window.clearInterval(sendCode.timer);
+            sendCode.disabled = false;
+          }
+        }, 1000);
+      });
+
+      loginSubmit.addEventListener("click", () => {
+        if (!/^1\d{10}$/.test(loginPhone.value)) {
+          loginHint.textContent = "请输入正确的手机号。";
+          loginHint.classList.add("login-hint--error");
+          return;
+        }
+        if (!/^\d{4,6}$/.test(loginCode.value)) {
+          loginHint.textContent = "请输入 4-6 位验证码。";
+          loginHint.classList.add("login-hint--error");
+          return;
+        }
+
+        if (loginPhone.value !== "13800138000" || loginCode.value !== "123456") {
+          loginHint.textContent = "演示账号或验证码不正确；实际登录需通过员工统一鉴权。";
+          loginHint.classList.add("login-hint--error");
+          return;
+        }
+        loginHint.classList.remove("login-hint--error");
+        document.querySelector("#settings-phone-display").textContent = maskPhone(loginPhone.value);
+	        if (userNicknameDisplay && (userNicknameDisplay.dataset.autoNickname === "true" || userNicknameDisplay.textContent.trim() === "未设置")) {
+	          userNicknameDisplay.textContent = "余雪薇";
+	          userNicknameDisplay.dataset.autoNickname = "true";
+	        }
+	        showView("home");
+	      });
+
+	      navItems.forEach((item) => {
+	        item.addEventListener("click", () => showView(item.dataset.target));
+	      });
+
+	      function openSettingEditModal(target) {
+	        settingEditTarget = target;
+	        const isNickname = target === "nickname";
+	        const currentValue = isNickname ? userNicknameDisplay.textContent.trim() : deviceNameDisplay.textContent.trim();
+	        settingEditTitle.textContent = isNickname ? "修改昵称" : "修改设备名称";
+	        settingEditInput.value = currentValue === "未设置" ? "" : currentValue;
+	        settingEditInput.placeholder = isNickname ? "请输入昵称" : "请输入设备名称";
+	        settingEditModal.classList.add("setting-edit-modal--open");
+	        settingEditModal.setAttribute("aria-hidden", "false");
+	        window.setTimeout(() => settingEditInput.focus(), 80);
+	      }
+
+	      function closeSettingEditModal() {
+	        settingEditModal.classList.remove("setting-edit-modal--open");
+	        settingEditModal.setAttribute("aria-hidden", "true");
+	        settingEditTarget = null;
+	      }
+
+	      function applyDeviceConnectionState(state) {
+	        deviceConnectionState = state;
+	        const isConnected = state === "connected";
+	        const isUnset = state === "unset";
+	        const label = isConnected ? "设备已连接" : isUnset ? "请绑定设备蓝牙" : "设备未连接";
+	        const shortLabel = isConnected ? "已连接" : "未连接";
+
+	        homeDeviceStatus.classList.toggle("device-status--connected", isConnected);
+	        homeDeviceStatus.classList.toggle("device-status--disconnected", !isConnected);
+	        homeDeviceStatus.lastChild.textContent = isConnected ? "设备已连接" : "设备未连接";
+
+	        deviceSettingCard.classList.toggle("device-setting-card--unset", isUnset);
+	        deviceConnectionBadge.hidden = isUnset;
+	        deviceConnectionBadge.classList.toggle("device-connection-badge--connected", isConnected);
+	        deviceConnectionBadge.classList.toggle("device-connection-badge--disconnected", !isConnected && !isUnset);
+	        deviceConnectionBadge.innerHTML = `<i></i>${isConnected ? "设备已连接" : "设备未连接"}`;
+	        deviceEntryTitle.textContent = isUnset ? label : "设备名称";
+	        deviceNameDisplay.textContent = isUnset ? "" : deviceNameDisplay.textContent || "白鸽会议记录仪 A01";
+	        openDeviceBluetoothButton.setAttribute("aria-label", isConnected ? `修改设备名称，当前${shortLabel}` : "绑定设备蓝牙");
+	      }
+
+	      function openNativeBluetooth(returnView = "settings") {
+	        bluetoothReturnView = returnView;
+	        selectedBluetoothDevice = "";
+	        selectedWifiName = "";
+	        bluetoothConnected = false;
+	        hardwareSetupStep.textContent = "蓝牙 1/2";
+	        progressBluetooth.classList.add("hardware-progress__item--active");
+	        progressBluetooth.classList.remove("hardware-progress__item--complete");
+	        progressWifi.classList.remove("hardware-progress__item--active", "hardware-progress__item--complete");
+	        bluetoothSetupSection.hidden = false;
+	        wifiSetupSection.hidden = true;
+	        bluetoothSearchState.hidden = false;
+	        bluetoothLoading.hidden = true;
+	        bluetoothDeviceList.hidden = true;
+	        bluetoothFailed.hidden = true;
+	        scanBluetooth.disabled = false;
+	        scanBluetooth.textContent = "搜索设备";
+	        wifiSearchState.hidden = false;
+	        wifiLoading.hidden = true;
+	        wifiNetworkList.hidden = true;
+	        wifiPasswordCard.hidden = true;
+	        wifiConfiguring.hidden = true;
+	        wifiSuccess.hidden = true;
+	        scanWifi.hidden = false;
+	        wifiPassword.value = "";
+	        wifiPasswordError.textContent = "";
+	        showView("bluetooth-native");
+	      }
+
+	      function setBluetoothConnected(isConnected) {
+	        bluetoothConnected = isConnected;
+	      }
+
+	      function searchNearbyBluetooth() {
+	        bluetoothSearchState.hidden = true;
+	        bluetoothDeviceList.hidden = true;
+	        bluetoothFailed.hidden = true;
+	        bluetoothLoading.hidden = false;
+	        scanBluetooth.disabled = true;
+	        scanBluetooth.textContent = "搜索中";
+	        window.setTimeout(() => {
+	          bluetoothLoading.hidden = true;
+	          bluetoothDeviceList.hidden = false;
+	          scanBluetooth.disabled = false;
+	          scanBluetooth.textContent = "重新搜索";
+	          bluetoothDeviceList.querySelectorAll("[data-bluetooth-device]").forEach((row) => {
+	            row.classList.remove("native-device-row--connecting", "native-device-row--connected");
+	            row.querySelector("p").textContent = row.dataset.connectResult === "success" ? "信号强 · 可连接" : "信号较弱 · 可连接";
+	            const button = row.querySelector(".bluetooth-device-connect");
+	            button.disabled = false;
+	            button.textContent = "连接";
+	          });
+	        }, 900);
+	      }
+
+	      function connectBluetoothDevice(row) {
+	        const button = row.querySelector(".bluetooth-device-connect");
+	        bluetoothDeviceList.querySelectorAll(".bluetooth-device-connect").forEach((item) => item.disabled = true);
+	        row.classList.add("native-device-row--connecting");
+	        row.querySelector("p").textContent = "连接中...";
+	        button.innerHTML = '<span class="button-loading-spinner"></span>连接中';
+	        window.setTimeout(() => {
+	          if (row.dataset.connectResult === "failed") {
+	            bluetoothDeviceList.hidden = true;
+	            bluetoothFailed.hidden = false;
+	            return;
+	          }
+	          selectedBluetoothDevice = row.dataset.deviceName;
+	          setBluetoothConnected(true);
+	          row.classList.remove("native-device-row--connecting");
+	          row.classList.add("native-device-row--connected");
+	          row.querySelector("p").textContent = "已连接";
+	          button.innerHTML = "已连接";
+	          progressBluetooth.classList.remove("hardware-progress__item--active");
+	          progressBluetooth.classList.add("hardware-progress__item--complete");
+	          progressWifi.classList.add("hardware-progress__item--active");
+	          hardwareSetupStep.textContent = "Wi-Fi 2/2";
+	          document.querySelector("#bluetooth-connected-summary").textContent = `${selectedBluetoothDevice} 已连接，正在搜索附近 Wi-Fi。`;
+	          window.setTimeout(() => {
+	            bluetoothSetupSection.hidden = true;
+	            wifiSetupSection.hidden = false;
+	            searchNearbyWifi();
+	          }, 520);
+	        }, 1100);
+	      }
+
+	      function searchNearbyWifi() {
+	        wifiSearchState.hidden = true;
+	        wifiNetworkList.hidden = true;
+	        wifiPasswordCard.hidden = true;
+	        wifiLoading.hidden = false;
+	        wifiSuccess.hidden = true;
+	        scanWifi.disabled = true;
+	        scanWifi.textContent = "搜索中";
+	        window.setTimeout(() => {
+	          wifiLoading.hidden = true;
+	          wifiNetworkList.hidden = false;
+	          scanWifi.disabled = false;
+	          scanWifi.textContent = "重新搜索";
+	        }, 850);
+	      }
+
+	      function selectWifiNetwork(networkName) {
+	        selectedWifiName = networkName;
+	        selectedWifiNameDisplay.textContent = networkName;
+	        wifiNetworkList.hidden = true;
+	        wifiPasswordCard.hidden = false;
+	        wifiPassword.value = "";
+	        wifiPasswordError.textContent = "";
+	        window.setTimeout(() => wifiPassword.focus(), 80);
+	      }
+
+	      function configureSelectedWifi() {
+	        if (!selectedWifiName) {
+	          wifiPasswordError.textContent = "请先选择附近的 Wi-Fi。";
+	          return;
+	        }
+	        if (wifiPassword.value.length < 8) {
+	          wifiPasswordError.textContent = "Wi-Fi 密码至少需要 8 位。";
+	          wifiPassword.focus();
+	          return;
+	        }
+	        wifiPasswordError.textContent = "";
+	        wifiPasswordCard.hidden = true;
+	        scanWifi.hidden = true;
+	        wifiConfiguring.hidden = false;
+	        window.setTimeout(() => {
+	          wifiConfiguring.hidden = true;
+	          wifiSuccess.hidden = false;
+	          hardwareSetupStep.textContent = "配置完成";
+	          progressWifi.classList.remove("hardware-progress__item--active");
+	          progressWifi.classList.add("hardware-progress__item--complete");
+	          deviceNameDisplay.textContent = selectedBluetoothDevice || "白鸽会议记录仪 A01";
+	          applyDeviceConnectionState("connected");
+	        }, 1200);
+	      }
+
+	      editNickname.addEventListener("click", () => openSettingEditModal("nickname"));
+	      openDeviceBluetoothButton.addEventListener("click", () => {
+	        if (deviceConnectionState === "connected") {
+	          openSettingEditModal("device");
+	          return;
+	        }
+	        if (deviceConnectionState === "unset") {
+	          openNativeBluetooth("settings");
+	          return;
+	        }
+	        openNativeBluetooth("settings");
+	      });
+	      document.querySelector("#setting-edit-close").addEventListener("click", closeSettingEditModal);
+	      document.querySelector("#setting-edit-cancel").addEventListener("click", closeSettingEditModal);
+	      settingEditConfirm.addEventListener("click", () => {
+	        const value = settingEditInput.value.trim();
+	        if (!value) {
+	          settingEditInput.focus();
+	          return;
+	        }
+	        if (settingEditTarget === "nickname") {
+	          userNicknameDisplay.textContent = value;
+	          userNicknameDisplay.dataset.autoNickname = "false";
+	        }
+	        if (settingEditTarget === "device") {
+	          deviceNameDisplay.textContent = value;
+	          applyDeviceConnectionState(deviceConnectionState);
+	        }
+	        closeSettingEditModal();
+	      });
+
+	      bluetoothNativeBack.addEventListener("click", () => {
+	        showView(bluetoothReturnView);
+	      });
+	      scanBluetooth.addEventListener("click", searchNearbyBluetooth);
+	      document.querySelector("#retry-bluetooth").addEventListener("click", searchNearbyBluetooth);
+	      bluetoothDeviceList.addEventListener("click", (event) => {
+	        const button = event.target.closest(".bluetooth-device-connect");
+	        if (button) connectBluetoothDevice(button.closest("[data-bluetooth-device]"));
+	      });
+	      scanWifi.addEventListener("click", searchNearbyWifi);
+	      wifiNetworkList.addEventListener("click", (event) => {
+	        const network = event.target.closest("[data-wifi-name]");
+	        if (network) selectWifiNetwork(network.dataset.wifiName);
+	      });
+	      document.querySelector("#change-wifi").addEventListener("click", () => {
+	        wifiPasswordCard.hidden = true;
+	        wifiNetworkList.hidden = false;
+	      });
+	      document.querySelector("#configure-wifi").addEventListener("click", configureSelectedWifi);
+	      applyDeviceConnectionState(deviceConnectionState);
+	      setBluetoothConnected(bluetoothConnected);
+
+	      function openLogoutModal() {
+	        logoutModal.classList.add("logout-modal--open");
+	        logoutModal.setAttribute("aria-hidden", "false");
+	      }
+
+	      function closeLogoutModal() {
+	        logoutModal.classList.remove("logout-modal--open");
+	        logoutModal.setAttribute("aria-hidden", "true");
+	      }
+
+	      logoutAccount.addEventListener("click", openLogoutModal);
+	      document.querySelector("#logout-cancel-scrim").addEventListener("click", closeLogoutModal);
+	      document.querySelector("#logout-cancel").addEventListener("click", closeLogoutModal);
+	      document.querySelector("#logout-confirm").addEventListener("click", () => {
+	        closeLogoutModal();
+	        window.clearInterval(sendCode.timer);
+	        loginPhone.value = "";
+	        loginCode.value = "";
+          document.querySelector("#settings-phone-display").textContent = "未登录";
+	        sendCode.disabled = false;
+	        sendCode.textContent = "获取验证码";
+	        loginHint.textContent = "仅限有效员工登录。演示账号：13800138000，验证码：123456。";
+	        loginHint.classList.remove("login-hint--error");
+	        userNicknameDisplay.textContent = "未设置";
+	        userNicknameDisplay.dataset.autoNickname = "true";
+	        showView("login");
+	      });
+
+      const recorderCard = document.querySelector("#recorder-card");
+      const startRecording = document.querySelector("#start-recording");
+      const pauseRecording = document.querySelector("#pause-recording");
+      const finishRecording = document.querySelector("#finish-recording");
+      const recordingActions = document.querySelector("#recording-actions");
+      const timerValue = document.querySelector("#timer-value");
+      const voiceStage = document.querySelector("#voice-stage");
+      const templateModal = document.querySelector("#template-modal");
+      const recordingTemplateButtons = templateModal.querySelectorAll("[data-template-choice]");
+	      const recordDeviceModal = document.querySelector("#record-device-modal");
+	      const recordDeviceCancel = document.querySelector("#record-device-cancel");
+	      const recordDevicePhone = document.querySelector("#record-device-phone");
+
+	      function beginRecording() {
+        recorderCard.classList.add("is-recording");
+        voiceStage.classList.remove("voice-stage--idle");
+        recordingActions.classList.remove("recorder-actions--hidden");
+        startRecording.classList.add("record-orb--compact");
+        timerValue.textContent = "00:00:18";
+	      }
+
+	      function openRecordDeviceModal() {
+	        recordDeviceModal.hidden = false;
+	        recordDeviceModal.classList.add("record-device-modal--open");
+	        recordDeviceModal.setAttribute("aria-hidden", "false");
+	        window.setTimeout(() => recordDevicePhone.focus(), 80);
+	      }
+
+	      function closeRecordDeviceModal() {
+	        recordDeviceModal.classList.remove("record-device-modal--open");
+	        recordDeviceModal.setAttribute("aria-hidden", "true");
+	        recordDeviceModal.hidden = true;
+	        startRecording.focus();
+	      }
+
+          startRecording.addEventListener("click", async () => {
+            if (recorderCard.classList.contains("is-recording")) return;
+            await startMobileRecording();
+          });
+
+      pauseRecording.addEventListener("click", () => {
+        const isPaused = recorderCard.classList.toggle("is-paused");
+        pauseRecording.textContent = isPaused ? "继续" : "暂停";
+        toggleMobileRecording(isPaused);
+      });
+
+      finishRecording.addEventListener("click", () => {
+        finishMobileRecording();
+        selectedTemplate = "standard";
+        recordingTemplateButtons.forEach((item) => {
+          item.classList.toggle("modal-template--active", item.dataset.templateChoice === "standard");
+        });
+        templateModal.classList.add("template-modal--open");
+        templateModal.setAttribute("aria-hidden", "false");
+      });
+
+      document.querySelector("#modal-close").addEventListener("click", () => {
+        templateModal.classList.remove("template-modal--open");
+        templateModal.setAttribute("aria-hidden", "true");
+      });
+
+      recordingTemplateButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          selectedTemplate = button.dataset.templateChoice;
+          recordingTemplateButtons.forEach((item) => item.classList.remove("modal-template--active"));
+          button.classList.add("modal-template--active");
+        });
+      });
+
+      document.querySelector("#confirm-template").addEventListener("click", () => {
+        templateModal.classList.remove("template-modal--open");
+        templateModal.setAttribute("aria-hidden", "true");
+        createRecordedMeeting(selectedTemplate);
+      });
+
+      const detailTabs = document.querySelectorAll(".tab-button[data-detail-tab]");
+      const detailPanels = document.querySelectorAll(".detail-panel");
+
+      detailTabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const panel = tab.dataset.detailTab;
+          detailTabs.forEach((button) => button.classList.remove("tab-button--active"));
+          detailPanels.forEach((item) => item.classList.remove("detail-panel--active"));
+          tab.classList.add("tab-button--active");
+          document.querySelector(`[data-panel="${panel}"]`).classList.add("detail-panel--active");
+        });
+      });
+
+      const templatePanels = document.querySelectorAll(".summary-template");
+      const summaryLoading = document.querySelector("#summary-loading");
+      const summaryTemplateTrigger = document.querySelector("#summary-template-trigger");
+      const summaryTemplateModal = document.querySelector("#summary-template-modal");
+      const summaryTemplateOptions = document.querySelectorAll(".summary-template-option");
+      let currentSummaryTemplate = "visual";
+      let pendingSummaryTemplate = "visual";
+
+      function templateLabel(value) {
+        return {
+          standard: "标准会议纪要",
+          brainstorm: "头脑风暴",
+          visual: "图文纪要",
+        }[value];
+      }
+
+      function selectTemplate(template, options = {}) {
+        if (typeof prepareTemplateSwitch === "function") options = prepareTemplateSwitch(template, options);
+        currentSummaryTemplate = template;
+        summaryTemplateTrigger.dataset.currentTemplate = template;
+        summaryTemplateTrigger.textContent = templateLabel(template);
+        if (options.skipLoading) {
+          summaryLoading.classList.remove("summary-loading--active");
+          templatePanels.forEach((panel) => panel.classList.toggle("summary-template--active", panel.dataset.templatePanel === template));
+          if (typeof v11RenderTasks === "function") v11RenderTasks();
+          return;
+        }
+
+        templatePanels.forEach((panel) => panel.classList.remove("summary-template--active"));
+        summaryLoading.classList.add("summary-loading--active");
+        window.clearTimeout(selectTemplate.loadingTimer);
+        selectTemplate.loadingTimer = window.setTimeout(() => {
+          summaryLoading.classList.remove("summary-loading--active");
+          templatePanels.forEach((panel) => panel.classList.toggle("summary-template--active", panel.dataset.templatePanel === template));
+          if (typeof finishTemplateGeneration === "function") finishTemplateGeneration(template);
+        }, 900);
+      }
+
+      summaryTemplateTrigger.addEventListener("click", () => {
+        pendingSummaryTemplate = currentSummaryTemplate;
+        summaryTemplateOptions.forEach((option) => {
+          option.classList.toggle("modal-template--active", option.dataset.summaryTemplate === currentSummaryTemplate);
+        });
+        summaryTemplateModal.classList.add("summary-template-modal--open");
+        summaryTemplateModal.setAttribute("aria-hidden", "false");
+      });
+
+      summaryTemplateOptions.forEach((option) => {
+        option.addEventListener("click", () => {
+          pendingSummaryTemplate = option.dataset.summaryTemplate;
+          summaryTemplateOptions.forEach((item) => item.classList.remove("modal-template--active"));
+          option.classList.add("modal-template--active");
+        });
+      });
+
+      document.querySelector("#summary-template-close").addEventListener("click", () => {
+        summaryTemplateModal.classList.remove("summary-template-modal--open");
+        summaryTemplateModal.setAttribute("aria-hidden", "true");
+      });
+
+      document.querySelector("#confirm-summary-template").addEventListener("click", () => {
+        summaryTemplateModal.classList.remove("summary-template-modal--open");
+        summaryTemplateModal.setAttribute("aria-hidden", "true");
+        if (pendingSummaryTemplate !== currentSummaryTemplate) {
+          selectTemplate(pendingSummaryTemplate);
+        }
+      });
+
+      function setDetailDefaultTab() {
+        detailTabs.forEach((button) => button.classList.toggle("tab-button--active", button.dataset.detailTab === "summary"));
+        detailPanels.forEach((panel) => panel.classList.toggle("detail-panel--active", panel.dataset.panel === "summary"));
+      }
+
+      function openDetail({ title, meta, from, template = "standard", historyItem = null }) {
+        if (typeof restoreMeetingTemplates === "function") restoreMeetingTemplates(historyItem);
+        activeHistoryItem = historyItem;
+        detailTitle.textContent = title;
+        detailMeta.textContent = meta;
+        setDetailDefaultTab();
+        selectTemplate(template, { skipLoading: true });
+        if (typeof v11ApplyMeetingAccess === "function") v11ApplyMeetingAccess(historyItem);
+        showView("detail", { from });
+      }
+
+      detailBack.addEventListener("click", () => showView(previousView));
+
+      function getDetailMetaParts() {
+        const parts = detailMeta.textContent.split(" · ");
+        const first = (parts[0] || "").trim();
+        const firstMatch = first.match(/^(.*?)\s*(\d{2}-\d{2}\s+\d{2}:\d{2}|刚刚)$/);
+        return {
+          participants: firstMatch ? (firstMatch[1].trim() || "未明确") : (first || "未明确"),
+          time: firstMatch ? firstMatch[2] : "05-26 15:00",
+          template: (parts[1] || templateLabel(currentSummaryTemplate)).trim(),
+          duration: (parts[2] || "44:53").trim(),
+        };
+      }
+
+      function getVisualMetaRows() {
+        return document.querySelectorAll(".summary-meta-block p");
+      }
+
+      function toInputDateTime(value) {
+        const normalized = value.replace(/\//g, "-");
+        const full = normalized.match(/(\d{4})-(\d{2})-(\d{2})\s+(\d{2}):(\d{2})/);
+        if (full) return `${full[1]}-${full[2]}-${full[3]}T${full[4]}:${full[5]}`;
+        const short = normalized.match(/(\d{2})-(\d{2})\s+(\d{2}):(\d{2})/);
+        if (short) return `2026-${short[1]}-${short[2]}T${short[3]}:${short[4]}`;
+        return "2026-05-26T15:00";
+      }
+
+      function formatShortDateTime(value) {
+        if (!value) return "05-26 15:00";
+        const [, month, day, hour, minute] = value.match(/\d{4}-(\d{2})-(\d{2})T(\d{2}):(\d{2})/) || [];
+        return month ? `${month}-${day} ${hour}:${minute}` : "05-26 15:00";
+      }
+
+      function formatFullDateTime(value) {
+        if (!value) return "2026-05-26 15:00:00";
+        return value.replace("T", " ") + ":00";
+      }
+
+      function updateActiveHistory(title, meta) {
+        if (!activeHistoryItem) return;
+        activeHistoryItem.dataset.title = title;
+        activeHistoryItem.dataset.meta = meta;
+        const historyTitle = activeHistoryItem.querySelector(".history-main strong");
+        const historyMeta = activeHistoryItem.querySelector(".history-main small");
+        if (historyTitle) historyTitle.textContent = title;
+        if (historyMeta) historyMeta.textContent = meta;
+        renderHistoryList();
+      }
+
+      function applyMeetingTitle(nextTitle) {
+        detailTitle.textContent = nextTitle;
+        updateActiveHistory(nextTitle, detailMeta.textContent);
+      }
+
+      function openModal(modal, openClass) {
+        modal.classList.add(openClass);
+        modal.setAttribute("aria-hidden", "false");
+      }
+
+      function closeModal(modal, openClass) {
+        modal.classList.remove(openClass);
+        modal.setAttribute("aria-hidden", "true");
+      }
+
+      function getActiveSummaryTemplate() {
+        return document.querySelector(".summary-template--active");
+      }
+
+      function collectEditableSections() {
+        const activePanel = getActiveSummaryTemplate();
+        if (!activePanel) return [];
+
+        const visualBlocks = activePanel.querySelectorAll(".visual-minutes-text .minutes-block");
+        if (visualBlocks.length) {
+          return Array.from(visualBlocks).map((block) => ({
+            title: block.querySelector("strong")?.textContent.trim() || "未命名章节",
+            itemNodes: Array.from(block.querySelectorAll("li")),
+          }));
+        }
+
+        return Array.from(activePanel.querySelectorAll(".summary-section")).map((section) => ({
+          title: section.querySelector("strong")?.textContent.trim() || "未命名章节",
+          itemNodes: Array.from(section.querySelectorAll("p")),
+        }));
+      }
+
+      function renderEditSections() {
+        activeEditSections = collectEditableSections();
+        editSectionList.innerHTML = "";
+        activeEditSections.forEach((section, sectionIndex) => {
+          const details = document.createElement("details");
+          details.className = "edit-section";
+          details.open = sectionIndex === 0;
+          details.dataset.sectionIndex = sectionIndex;
+
+          const summary = document.createElement("summary");
+          summary.textContent = section.title;
+          details.append(summary);
+
+          const list = document.createElement("div");
+          list.className = "edit-section-items";
+          section.itemNodes.forEach((node, itemIndex) => {
+            const textarea = document.createElement("textarea");
+            textarea.className = "edit-item-input";
+            textarea.dataset.itemIndex = itemIndex;
+            textarea.value = node.textContent.trim();
+            list.append(textarea);
+          });
+          details.append(list);
+          editSectionList.append(details);
+        });
+      }
+
+      function openDetailEditModal() {
+        const metaRows = getVisualMetaRows();
+        const meta = getDetailMetaParts();
+        editMeetingTitle.value = detailTitle.textContent.trim();
+        editMeetingParticipants.value = meta.participants || "未明确";
+        editMeetingTime.value = toInputDateTime(metaRows[1]?.textContent.replace("时间:", "").trim() || meta.time);
+        renderEditSections();
+        closeModal(detailMoreModal, "detail-more-modal--open");
+        openModal(detailEditModal, "detail-edit-modal--open");
+        window.setTimeout(() => editMeetingTitle.focus(), 80);
+      }
+
+      function saveDetailEdit() {
+        const nextTitle = editMeetingTitle.value.trim();
+        const nextParticipants = editMeetingParticipants.value.trim();
+        if (!nextTitle || !nextParticipants) {
+          (!nextTitle ? editMeetingTitle : editMeetingParticipants).focus();
+          return;
+        }
+
+        detailTitle.textContent = nextTitle.slice(0, 50);
+        const nextMeta = `${nextParticipants} ${formatShortDateTime(editMeetingTime.value)} · ${templateLabel(currentSummaryTemplate)} · ${getDetailMetaParts().duration}`;
+        detailMeta.textContent = nextMeta;
+
+        const metaRows = getVisualMetaRows();
+        if (metaRows[0]) metaRows[0].innerHTML = `<strong>主题:</strong> ${nextTitle.slice(0, 50)}`;
+        if (metaRows[1]) metaRows[1].innerHTML = `<strong>时间:</strong> ${formatFullDateTime(editMeetingTime.value)}`;
+        if (metaRows[2]) metaRows[2].innerHTML = `<strong>参与人:</strong> ${nextParticipants}`;
+
+        editSectionList.querySelectorAll(".edit-section").forEach((sectionEl) => {
+          const section = activeEditSections[Number(sectionEl.dataset.sectionIndex)];
+          sectionEl.querySelectorAll(".edit-item-input").forEach((input) => {
+            const node = section.itemNodes[Number(input.dataset.itemIndex)];
+            node.textContent = input.value.trim() || "未明确";
+          });
+        });
+
+        updateActiveHistory(detailTitle.textContent, nextMeta);
+        if (typeof saveMeetingTemplate === "function") saveMeetingTemplate();
+        closeModal(detailEditModal, "detail-edit-modal--open");
+      }
+
+      function getExportSectionsText() {
+        const activePanel = getActiveSummaryTemplate();
+        if (!activePanel) return "";
+        const blocks = collectEditableSections();
+        return blocks
+          .map((section) => `${section.title}\n${section.itemNodes.map((node, index) => `${index + 1}. ${node.textContent.trim()}`).join("\n")}`)
+          .join("\n\n");
+      }
+
+      function getExportHtml() {
+        const metaRows = getVisualMetaRows();
+        const poster = document.querySelector(".summary-template--active .visual-poster")?.outerHTML || "";
+        return `<!doctype html><html><head><meta charset="utf-8"><title>${detailTitle.textContent}</title></head><body>
+          <h1>${detailTitle.textContent}</h1>
+          <p><strong>时间:</strong> ${metaRows[1]?.textContent.replace("时间:", "").trim() || getDetailMetaParts().time}</p>
+          <p><strong>参与人:</strong> ${metaRows[2]?.textContent.replace("参与人:", "").trim() || getDetailMetaParts().participants}</p>
+          <h2>AI纪要全文</h2>
+          <pre style="white-space:pre-wrap;font-family:Arial,'Microsoft YaHei',sans-serif;line-height:1.6;">${getExportSectionsText()}</pre>
+          <h2>摘要图</h2>
+          ${poster || "<p>无摘要图</p>"}
+        </body></html>`;
+      }
+
+      function drawWrappedText(ctx, text, x, y, maxWidth, lineHeight) {
+        const chars = String(text).split("");
+        let line = "";
+        chars.forEach((char) => {
+          const nextLine = line + char;
+          if (ctx.measureText(nextLine).width > maxWidth && line) {
+            ctx.fillText(line, x, y);
+            line = char;
+            y += lineHeight;
+          } else {
+            line = nextLine;
+          }
+        });
+        if (line) {
+          ctx.fillText(line, x, y);
+          y += lineHeight;
+        }
+        return y;
+      }
+
+      function buildPdfBlob() {
+        const sectionsText = getExportSectionsText().split("\n");
+        const canvas = document.createElement("canvas");
+        canvas.width = 1080;
+        canvas.height = Math.min(2400, Math.max(1600, 520 + sectionsText.length * 42));
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        let y = 96;
+        ctx.fillStyle = "#24304d";
+        ctx.font = "bold 44px Arial, sans-serif";
+        y = drawWrappedText(ctx, detailTitle.textContent, 72, y, 936, 58) + 16;
+        ctx.font = "28px Arial, sans-serif";
+        ctx.fillStyle = "#66728a";
+        const metaRows = getVisualMetaRows();
+        y = drawWrappedText(ctx, `时间：${metaRows[1]?.textContent.replace("时间:", "").trim() || getDetailMetaParts().time}`, 72, y, 936, 42);
+        y = drawWrappedText(ctx, `参与人：${metaRows[2]?.textContent.replace("参与人:", "").trim() || getDetailMetaParts().participants}`, 72, y, 936, 42) + 28;
+
+        ctx.fillStyle = "#3e96ff";
+        ctx.font = "bold 34px Arial, sans-serif";
+        ctx.fillText("AI纪要全文", 72, y);
+        y += 52;
+        ctx.fillStyle = "#24304d";
+        ctx.font = "26px Arial, sans-serif";
+        sectionsText.forEach((line) => {
+          if (y > canvas.height - 130) return;
+          const isHeading = line && !line.match(/^\d+\./);
+          ctx.font = isHeading ? "bold 28px Arial, sans-serif" : "26px Arial, sans-serif";
+          ctx.fillStyle = isHeading ? "#24304d" : "#46536d";
+          y = drawWrappedText(ctx, line, 72, y, 936, 39);
+          if (isHeading) y += 8;
+        });
+
+        if (document.querySelector(".summary-template--active .visual-poster")) {
+          y += 24;
+          ctx.fillStyle = "#f2f7ff";
+          ctx.fillRect(72, y, 936, 160);
+          ctx.fillStyle = "#3e96ff";
+          ctx.font = "bold 30px Arial, sans-serif";
+          ctx.fillText("摘要图", 108, y + 62);
+          ctx.fillStyle = "#66728a";
+          ctx.font = "25px Arial, sans-serif";
+          ctx.fillText("图文纪要摘要图已包含在导出内容中", 108, y + 112);
+        }
+
+        const imageData = atob(canvas.toDataURL("image/jpeg", 0.92).split(",")[1]);
+        const imageBytes = new Uint8Array(imageData.length);
+        for (let i = 0; i < imageData.length; i += 1) imageBytes[i] = imageData.charCodeAt(i);
+
+        const encoder = new TextEncoder();
+        const pageWidth = 595;
+        const pageHeight = Math.round(pageWidth * (canvas.height / canvas.width));
+        const content = `q\n${pageWidth} 0 0 ${pageHeight} 0 0 cm\n/Im0 Do\nQ`;
+        const objects = [
+          encoder.encode("1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n"),
+          encoder.encode("2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n"),
+          encoder.encode(`3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pageWidth} ${pageHeight}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>\nendobj\n`),
+          [encoder.encode(`4 0 obj\n<< /Type /XObject /Subtype /Image /Width ${canvas.width} /Height ${canvas.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${imageBytes.length} >>\nstream\n`), imageBytes, encoder.encode("\nendstream\nendobj\n")],
+          encoder.encode(`5 0 obj\n<< /Length ${content.length} >>\nstream\n${content}\nendstream\nendobj\n`),
+        ];
+
+        const chunks = [encoder.encode("%PDF-1.4\n")];
+        const offsets = [0];
+        let length = chunks[0].length;
+        objects.forEach((object) => {
+          offsets.push(length);
+          const parts = Array.isArray(object) ? object : [object];
+          parts.forEach((part) => {
+            chunks.push(part);
+            length += part.length;
+          });
+        });
+        const xrefOffset = length;
+        let xref = `xref\n0 ${offsets.length}\n0000000000 65535 f \n`;
+        offsets.slice(1).forEach((offset) => {
+          xref += `${String(offset).padStart(10, "0")} 00000 n \n`;
+        });
+        xref += `trailer\n<< /Size ${offsets.length} /Root 1 0 R >>\nstartxref\n${xrefOffset}\n%%EOF`;
+        chunks.push(encoder.encode(xref));
+        return new Blob(chunks, { type: "application/pdf" });
+      }
+
+      function showExportToast(message) {
+        exportToast.textContent = message;
+        exportToast.classList.add("export-toast--visible");
+      }
+
+      function hideExportToastLater() {
+        window.clearTimeout(showExportToast.timer);
+        showExportToast.timer = window.setTimeout(() => {
+          exportToast.classList.remove("export-toast--visible");
+        }, 1400);
+      }
+
+      function sanitizeFileName(name) {
+        return name.replace(/[\\/:*?"<>|]/g, "_").slice(0, 36) || "会议纪要";
+      }
+
+      function downloadBlob(blob, filename) {
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = filename;
+        document.body.append(link);
+        link.click();
+        URL.revokeObjectURL(link.href);
+        link.remove();
+      }
+
+      function exportMeeting(format) {
+        closeModal(exportFormatModal, "export-format-modal--open");
+        const label = format === "pdf" ? "PDF" : "Word";
+        showExportToast(`正在生成${label}...`);
+        window.setTimeout(() => {
+          try {
+            const filename = `${sanitizeFileName(detailTitle.textContent)}.${format === "pdf" ? "pdf" : "doc"}`;
+            const html = getExportHtml();
+            const blob = format === "pdf" ? buildPdfBlob() : new Blob([html], { type: "application/msword" });
+            downloadBlob(blob, filename);
+            showExportToast("导出成功");
+          } catch (error) {
+            showExportToast("导出失败，请稍后重试");
+          }
+          hideExportToastLater();
+        }, 900);
+      }
+
+      detailMoreButton.addEventListener("click", () => openModal(detailMoreModal, "detail-more-modal--open"));
+      document.querySelector("#detail-more-close").addEventListener("click", () => closeModal(detailMoreModal, "detail-more-modal--open"));
+      document.querySelector("#detail-edit-open").addEventListener("click", openDetailEditModal);
+      document.querySelector("#detail-edit-close").addEventListener("click", () => closeModal(detailEditModal, "detail-edit-modal--open"));
+      document.querySelector("#detail-edit-cancel").addEventListener("click", () => closeModal(detailEditModal, "detail-edit-modal--open"));
+      document.querySelector("#detail-edit-save").addEventListener("click", saveDetailEdit);
+      document.querySelector("#detail-export-open").addEventListener("click", () => {
+        closeModal(detailMoreModal, "detail-more-modal--open");
+        openExportChoice();
+      });
+      document.querySelector("#export-format-close").addEventListener("click", () => closeModal(exportFormatModal, "export-format-modal--open"));
+      document.querySelector("#export-format-cancel").addEventListener("click", () => closeModal(exportFormatModal, "export-format-modal--open"));
+      document.querySelector("#export-word").addEventListener("click", () => exportMeeting("word"));
+      document.querySelector("#export-pdf").addEventListener("click", () => exportMeeting("pdf"));
+      document.querySelector("#detail-delete-open").addEventListener("click", () => {
+        closeModal(detailMoreModal, "detail-more-modal--open");
+        openModal(deleteMeetingModal, "delete-meeting-modal--open");
+      });
+      document.querySelector("#delete-meeting-cancel-scrim").addEventListener("click", () => closeModal(deleteMeetingModal, "delete-meeting-modal--open"));
+      document.querySelector("#delete-meeting-cancel").addEventListener("click", () => closeModal(deleteMeetingModal, "delete-meeting-modal--open"));
+      document.querySelector("#delete-meeting-confirm").addEventListener("click", () => {
+        if (activeHistoryItem) {
+          const deletedItem = activeHistoryItem;
+          activeHistoryItem.remove();
+          historyItems = historyItems.filter((item) => item !== deletedItem);
+          activeHistoryItem = null;
+          renderFolders();
+          renderHistoryScope();
+          renderHistoryList();
+        }
+        closeModal(deleteMeetingModal, "delete-meeting-modal--open");
+        showView("history");
+      });
+
+      function openRenameMeetingModal() {
+        renameMeetingInput.value = detailTitle.textContent.trim();
+        renameMeetingModal.classList.add("rename-meeting-modal--open");
+        renameMeetingModal.setAttribute("aria-hidden", "false");
+        window.setTimeout(() => {
+          renameMeetingInput.focus();
+          renameMeetingInput.select();
+        }, 80);
+      }
+
+      function closeRenameMeetingModal() {
+        renameMeetingModal.classList.remove("rename-meeting-modal--open");
+        renameMeetingModal.setAttribute("aria-hidden", "true");
+      }
+
+      function confirmMeetingRename() {
+        const nextTitle = renameMeetingInput.value.trim();
+        if (!nextTitle) {
+          renameMeetingInput.focus();
+          return;
+        }
+
+        detailTitle.textContent = nextTitle;
+        updateActiveHistory(nextTitle, detailMeta.textContent);
+        closeRenameMeetingModal();
+      }
+
+      detailTitleButton.addEventListener("click", openRenameMeetingModal);
+      document.querySelector("#rename-meeting-close").addEventListener("click", closeRenameMeetingModal);
+      document.querySelector("#rename-meeting-cancel").addEventListener("click", closeRenameMeetingModal);
+      renameMeetingConfirm.addEventListener("click", confirmMeetingRename);
+      renameMeetingInput.addEventListener("keydown", (event) => {
+        if (event.key === "Enter") confirmMeetingRename();
+        if (event.key === "Escape") closeRenameMeetingModal();
+      });
+
+      const openVoiceLibrary = document.querySelector("#open-voice-library");
+      const openHotwords = document.querySelector("#open-hotwords");
+      const voiceLibraryBack = document.querySelector("#voice-library-back");
+      const voiceCreateBack = document.querySelector("#voice-create-back");
+      const hotwordsBack = document.querySelector("#hotwords-back");
+      const addVoice = document.querySelector("#add-voice");
+      const voiceList = document.querySelector("#voice-list");
+      const voiceEmpty = document.querySelector("#voice-empty");
+      const voiceCreateTitle = document.querySelector("#voice-create-title");
+      const voiceNameInput = document.querySelector("#voice-name-input");
+      const voiceRecordToggle = document.querySelector("#voice-record-toggle");
+      const voiceRerecord = document.querySelector("#voice-rerecord");
+      const voiceSubmit = document.querySelector("#voice-submit");
+      const voiceSubmitLabel = document.querySelector("#voice-submit-label");
+      const voiceRecordTime = document.querySelector("#voice-record-time");
+      const voiceRecordTip = document.querySelector("#voice-record-tip");
+      const voiceDeleteModal = document.querySelector("#voice-delete-modal");
+      const voiceDeleteName = document.querySelector("#voice-delete-name");
+      const voiceDeleteCancel = document.querySelector("#voice-delete-cancel");
+      const voiceDeleteConfirm = document.querySelector("#voice-delete-confirm");
+      const addHotword = document.querySelector("#add-hotword");
+      const hotwordModal = document.querySelector("#hotword-modal");
+      const hotwordInput = document.querySelector("#hotword-input");
+      const hotwordSearch = document.querySelector("#hotword-search");
+      const hotwordEmpty = document.querySelector("#hotword-empty");
+      const hotwordContent = document.querySelector("#hotword-content");
+      const hotwordList = document.querySelector("#hotword-list");
+      const hotwordNoResult = document.querySelector("#hotword-no-result");
+      let voiceRecordSeconds = 0;
+      let voiceRecordTimer = null;
+      let voiceRecordState = "idle";
+      let voiceFormMode = "create";
+      let editingVoiceCard = null;
+      let voiceRecordingChanged = false;
+      let pendingVoiceDeleteCard = null;
+
+      function formatShortTime(seconds) {
+        return `${String(Math.floor(seconds / 60)).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`;
+      }
+
+      function updateVoiceEmptyState() {
+        voiceEmpty.classList.toggle("empty-state--visible", voiceList.querySelectorAll("[data-voice-card]").length === 0);
+      }
+
+      function todayText() {
+        const now = new Date();
+        return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+      }
+
+      function getVoiceDuration(card) {
+        if (card.dataset.voiceDuration) return Number(card.dataset.voiceDuration);
+        const match = card.querySelector("p").textContent.match(/(\d{2}):(\d{2})/);
+        return match ? Number(match[1]) * 60 + Number(match[2]) : 8;
+      }
+
+      function stopVoiceTimer() {
+        window.clearInterval(voiceRecordTimer);
+        voiceRecordTimer = null;
+      }
+
+      function setVoiceRecordState(state) {
+        voiceRecordState = state;
+        voiceRecordToggle.dataset.state = state;
+        voiceRecordToggle.setAttribute("aria-label", state === "recording" ? "暂停录音" : "开始录音");
+        if (state === "recording") {
+          voiceRecordTip.textContent = "录制中，点击中间按钮暂停";
+          if (!voiceRecordTimer) {
+            voiceRecordTimer = window.setInterval(() => {
+              voiceRecordSeconds += 1;
+              voiceRecordTime.textContent = formatShortTime(voiceRecordSeconds);
+            }, 1000);
+          }
+          return;
+        }
+
+        stopVoiceTimer();
+        voiceRecordTip.textContent = state === "paused" ? "已暂停，可继续录制或重录" : "点击开始录音";
+      }
+
+      function resetVoiceRecorder() {
+        stopVoiceTimer();
+        voiceRecordSeconds = 0;
+        voiceRecordTime.textContent = "00:00";
+        setVoiceRecordState("idle");
+      }
+
+      function setVoiceFormMode(mode, card = null) {
+        voiceFormMode = mode;
+        editingVoiceCard = card;
+        voiceRecordingChanged = false;
+        voiceCreateTitle.textContent = mode === "edit" ? "编辑声纹" : "声纹采集";
+        voiceSubmitLabel.textContent = mode === "edit" ? "保存" : "提交";
+        voiceNameInput.value = card ? card.querySelector("strong").textContent : "";
+        resetVoiceRecorder();
+
+        if (card) {
+          voiceRecordSeconds = getVoiceDuration(card);
+          voiceRecordTime.textContent = formatShortTime(voiceRecordSeconds);
+          voiceRecordTip.textContent = "可修改姓名，点击中间按钮重新录制声纹";
+        }
+      }
+
+      function updateVoiceCard(card, name, duration) {
+        card.dataset.voiceDuration = String(duration);
+        card.querySelector("strong").textContent = name;
+        card.querySelector("p").textContent = `已录制 · ${formatShortTime(duration)} · ${todayText()}`;
+      }
+
+      function createVoiceCard(name, duration) {
+        const card = document.createElement("article");
+        const content = document.createElement("div");
+        const title = document.createElement("strong");
+        const meta = document.createElement("p");
+        const actions = document.createElement("div");
+        const editButton = document.createElement("button");
+        const deleteButton = document.createElement("button");
+
+        card.className = "voice-card panel";
+        card.dataset.voiceCard = "";
+        card.dataset.voiceDuration = String(duration);
+        title.textContent = name;
+        meta.textContent = `已录制 · ${formatShortTime(duration)} · ${todayText()}`;
+        actions.className = "voice-card-actions";
+        editButton.className = "edit-voice";
+        editButton.type = "button";
+        editButton.textContent = "编辑";
+        deleteButton.className = "delete-voice";
+        deleteButton.type = "button";
+        deleteButton.textContent = "删除";
+
+        content.append(title, meta);
+        actions.append(editButton, deleteButton);
+        card.append(content, actions);
+        voiceList.prepend(card);
+        attachVoiceEdit(editButton);
+        attachVoiceDelete(deleteButton);
+        updateVoiceEmptyState();
+      }
+
+      function attachVoiceEdit(button) {
+        button.addEventListener("click", () => {
+          setVoiceFormMode("edit", button.closest("[data-voice-card]"));
+          showView("voice-create");
+        });
+      }
+
+      function attachVoiceDelete(button) {
+        button.addEventListener("click", () => {
+          pendingVoiceDeleteCard = button.closest("[data-voice-card]");
+          voiceDeleteName.textContent = pendingVoiceDeleteCard.querySelector("strong").textContent;
+          voiceDeleteModal.classList.add("voice-delete-modal--open");
+          voiceDeleteModal.setAttribute("aria-hidden", "false");
+        });
+      }
+
+      function closeVoiceDeleteModal() {
+        voiceDeleteModal.classList.remove("voice-delete-modal--open");
+        voiceDeleteModal.setAttribute("aria-hidden", "true");
+        pendingVoiceDeleteCard = null;
+      }
+
+      document.querySelectorAll(".edit-voice").forEach(attachVoiceEdit);
+      document.querySelectorAll(".delete-voice").forEach(attachVoiceDelete);
+      updateVoiceEmptyState();
+      document.querySelector("#voice-delete-cancel-scrim").addEventListener("click", closeVoiceDeleteModal);
+      voiceDeleteCancel.addEventListener("click", closeVoiceDeleteModal);
+      voiceDeleteConfirm.addEventListener("click", () => {
+        if (pendingVoiceDeleteCard) {
+          pendingVoiceDeleteCard.remove();
+          updateVoiceEmptyState();
+        }
+        closeVoiceDeleteModal();
+      });
+
+	      openVoiceLibrary?.addEventListener("click", () => showView("voice-library"));
+	      openHotwords?.addEventListener("click", () => showView("hotwords"));
+      voiceLibraryBack.addEventListener("click", () => showView("settings"));
+      hotwordsBack.addEventListener("click", () => showView("settings"));
+      voiceCreateBack.addEventListener("click", () => {
+        resetVoiceRecorder();
+        voiceFormMode = "create";
+        editingVoiceCard = null;
+        voiceRecordingChanged = false;
+        showView("voice-library");
+      });
+
+      addVoice.addEventListener("click", () => {
+        setVoiceFormMode("create");
+        showView("voice-create");
+      });
+
+      voiceRecordToggle.addEventListener("click", () => {
+        if (voiceRecordState === "recording") {
+          setVoiceRecordState("paused");
+          return;
+        }
+        if (voiceFormMode === "edit" && !voiceRecordingChanged) {
+          voiceRecordSeconds = 0;
+          voiceRecordTime.textContent = "00:00";
+        }
+        voiceRecordingChanged = true;
+        setVoiceRecordState("recording");
+      });
+
+      voiceRerecord.addEventListener("click", () => {
+        resetVoiceRecorder();
+        voiceRecordingChanged = true;
+        voiceRecordTip.textContent = "已重置，请重新开始录音";
+      });
+
+      voiceSubmit.addEventListener("click", () => {
+        const name = voiceNameInput.value.trim();
+        if (!name) {
+          voiceRecordTip.textContent = "请先填写声纹姓名";
+          voiceNameInput.focus();
+          return;
+        }
+        if (voiceFormMode === "create" && voiceRecordSeconds === 0) {
+          voiceRecordTip.textContent = "请先完成一段声纹录制";
+          return;
+        }
+        if (voiceFormMode === "edit" && voiceRecordingChanged && voiceRecordSeconds === 0) {
+          voiceRecordTip.textContent = "请先完成一段声纹录制";
+          return;
+        }
+        stopVoiceTimer();
+        if (voiceFormMode === "edit" && editingVoiceCard) {
+          updateVoiceCard(editingVoiceCard, name, voiceRecordSeconds);
+        } else {
+          createVoiceCard(name, voiceRecordSeconds);
+        }
+        resetVoiceRecorder();
+        voiceFormMode = "create";
+        editingVoiceCard = null;
+        voiceRecordingChanged = false;
+        showView("voice-library");
+      });
+
+      function openHotwordModal() {
+        hotwordInput.value = "";
+        hotwordModal.classList.add("hotword-modal--open");
+        hotwordModal.setAttribute("aria-hidden", "false");
+        window.setTimeout(() => hotwordInput.focus(), 80);
+      }
+
+      function closeHotwordModal() {
+        hotwordModal.classList.remove("hotword-modal--open");
+        hotwordModal.setAttribute("aria-hidden", "true");
+      }
+
+      function updateHotwordState() {
+        const items = Array.from(hotwordList.querySelectorAll(".hotword-item"));
+        const keyword = hotwordSearch.value.trim().toLowerCase();
+        const hasItems = items.length > 0;
+        let matchedCount = 0;
+
+        hotwordEmpty.hidden = hasItems;
+        hotwordContent.hidden = !hasItems;
+        if (!hasItems) {
+          hotwordNoResult.classList.remove("empty-state--visible");
+          return;
+        }
+
+        items.forEach((item) => {
+          const matches = item.dataset.word.toLowerCase().includes(keyword);
+          item.hidden = !matches;
+          if (matches) matchedCount += 1;
+        });
+        hotwordNoResult.classList.toggle("empty-state--visible", matchedCount === 0);
+      }
+
+      function createHotwordItem(word) {
+        const normalized = word.trim();
+        if (!normalized) return;
+        const exists = Array.from(hotwordList.querySelectorAll(".hotword-item")).some((item) => item.dataset.word === normalized);
+        if (exists) return;
+
+        const item = document.createElement("button");
+        const closeIcon = document.createElement("span");
+        item.className = "hotword-item";
+        item.type = "button";
+        item.dataset.word = normalized;
+        item.append(document.createTextNode(normalized));
+        closeIcon.textContent = "×";
+        item.append(closeIcon);
+        item.addEventListener("click", () => {
+          item.remove();
+          updateHotwordState();
+        });
+        hotwordList.appendChild(item);
+        updateHotwordState();
+      }
+
+      hotwordSearch.addEventListener("input", updateHotwordState);
+      addHotword.addEventListener("click", openHotwordModal);
+      document.querySelector("#hotword-modal-close").addEventListener("click", closeHotwordModal);
+      document.querySelector("#hotword-cancel").addEventListener("click", closeHotwordModal);
+      document.querySelector("#hotword-save").addEventListener("click", () => {
+        hotwordInput.value
+          .split(/[，,、;；\s]+/)
+          .map((word) => word.trim())
+          .filter(Boolean)
+          .forEach(createHotwordItem);
+        closeHotwordModal();
+      });
+      updateHotwordState();
+
+      const historySearch = document.querySelector("#history-search");
+      let historyItems = Array.from(document.querySelectorAll(".history-item"));
+      const historyList = document.querySelector("#history-list");
+      const historyEmpty = document.querySelector("#history-empty");
+      const folderEmptyState = document.querySelector("#folder-empty-state");
+      const folderEmptyTitle = document.querySelector("#folder-empty-title");
+      const folderEmptyDesc = document.querySelector("#folder-empty-desc");
+      const loadMoreHistory = document.querySelector("#load-more-history");
+      const folderTabs = document.querySelector("#folder-tabs");
+      const folderPanel = document.querySelector("#folder-panel");
+      const historyScopeTitle = document.querySelector("#history-scope-title");
+      const historyScopeMeta = document.querySelector("#history-scope-meta");
+      const historyFolderBack = document.querySelector("#history-folder-back");
+      const historyFolderTitleButton = document.querySelector("#history-folder-title-button");
+	      const historyFolderDelete = document.querySelector("#history-folder-delete");
+      const folderDropTray = document.querySelector("#folder-drop-tray");
+      const folderDropTargets = document.querySelector("#folder-drop-targets");
+      const folderEditModal = document.querySelector("#folder-edit-modal");
+      const folderEditTitle = document.querySelector("#folder-edit-title");
+      const folderNameInput = document.querySelector("#folder-name-input");
+	      const folderDeleteModal = document.querySelector("#folder-delete-modal");
+	      const folderDeleteDescription = document.querySelector("#folder-delete-description");
+      const moveMeetingModal = document.querySelector("#move-meeting-modal");
+      const moveMeetingTitle = document.querySelector("#move-meeting-title");
+      const moveFolderList = document.querySelector("#move-folder-list");
+      const historyMoreModal = document.querySelector("#history-more-modal");
+      const historyMoreTitle = document.querySelector("#history-more-title");
+      const historyAiFab = document.querySelector("#history-ai-fab");
+      const folderAiModal = document.querySelector("#folder-ai-modal");
+      const folderAiScope = document.querySelector("#folder-ai-scope");
+      const folderAiMessages = document.querySelector("#folder-ai-messages");
+      const folderAiConversation = document.querySelector("#folder-ai-conversation");
+      const folderAiInput = document.querySelector("#folder-ai-input");
+      const folderAiInputShell = document.querySelector("#folder-ai-input-shell");
+      const folderAiMode = document.querySelector("#folder-ai-mode");
+      const folderAiHold = document.querySelector("#folder-ai-hold");
+      const folderAiMore = document.querySelector("#folder-ai-more");
+      const aiSessionDrawer = document.querySelector("#ai-session-drawer");
+      const aiSessionHistoryList = document.querySelector("#ai-session-history-list");
+      let activeAiHistoryId = null;
+      let aiConversationHistory = [
+        {
+          id: "ai-task-weekly",
+          title: "本周会议重点汇总",
+          time: "今天 10:18",
+          scope: "全部会议",
+          messages: [
+            { role: "user", text: "这周会议有哪些重点信息？" },
+            { role: "assistant", text: "本周重点集中在可信数据空间合作方案、项目排期确认和数据合规风险三方面。其中合作框架责任分工仍需进一步确认。" },
+          ],
+        },
+        {
+          id: "ai-task-todos",
+          title: "待办事项整理",
+          time: "07-12 16:42",
+          scope: "项目例会",
+          messages: [
+            { role: "user", text: "帮我整理项目例会中的待办事项。" },
+            { role: "assistant", text: "已整理 4 项待办：确认研发排期、补充交付风险清单、同步跨部门责任人、下周一前完成方案复核。" },
+          ],
+        },
+        {
+          id: "ai-task-compare",
+          title: "合作方案会议比对",
+          time: "07-10 11:06",
+          scope: "可信数据空间",
+          messages: [
+            { role: "user", text: "比对两次可信数据空间会议的结论差异。" },
+            { role: "assistant", text: "两次会议的共同方向是建设金融风控专区；差异在于后一次会议进一步明确了数据授权边界、平台责任分工和阶段性交付节点。" },
+          ],
+        },
+      ];
+      let folders = [
+        { id: "all", name: "全部会议", fixed: true },
+        { id: "folder-trust", name: "可信数据空间" },
+        { id: "folder-project", name: "项目例会" },
+      ];
+      let activeFolderId = "all";
+      let editingFolderId = null;
+	      let deletingFolderId = null;
+      let pendingMoveItem = null;
+      let shownHistoryCount = 10;
+      const posterModal = document.querySelector("#poster-modal");
+      const openPosterPreview = document.querySelector("#open-poster-preview");
+      const closePosterPreview = () => {
+        posterModal.classList.remove("poster-modal--open");
+        posterModal.setAttribute("aria-hidden", "true");
+      };
+
+      function getFolder(folderId = activeFolderId) {
+        return folders.find((folder) => folder.id === folderId) || folders[0];
+      }
+
+      function getFolderMeetingCount(folderId) {
+        if (folderId === "all") return historyItems.length;
+        return historyItems.filter((item) => item.dataset.folderId === folderId).length;
+      }
+
+      function selectFolder(folderId) {
+        activeFolderId = folderId;
+        shownHistoryCount = 10;
+        historySearch.value = "";
+        renderHistoryScope();
+        renderFolders();
+        renderHistoryList();
+      }
+
+      function renderHistoryScope() {
+        const folder = getFolder();
+        const isRoot = folder.id === "all";
+        historyScopeTitle.textContent = isRoot ? "历史记录" : folder.name;
+        historyScopeMeta.textContent = isRoot ? "" : `${getFolderMeetingCount(folder.id)} 条会议 · 长按会议可移动到其他文件夹`;
+        historyScopeMeta.hidden = isRoot;
+        historyFolderBack.hidden = isRoot;
+	        historyFolderDelete.hidden = isRoot;
+        folderPanel.hidden = !isRoot;
+        historyFolderTitleButton.disabled = isRoot;
+        historyFolderTitleButton.classList.toggle("history-folder-title-button--editable", !isRoot);
+        historyFolderTitleButton.setAttribute("aria-label", isRoot ? "历史记录" : `修改文件夹名称：${folder.name}`);
+      }
+
+      function openFolderEdit(folderId = null) {
+        editingFolderId = folderId;
+        const folder = folderId ? getFolder(folderId) : null;
+        folderEditTitle.textContent = folder ? "修改文件夹名称" : "新建文件夹";
+        folderNameInput.value = folder?.name || "";
+        folderEditModal.classList.add("folder-edit-modal--open");
+        folderEditModal.setAttribute("aria-hidden", "false");
+        window.setTimeout(() => {
+          folderNameInput.focus();
+          if (folder) folderNameInput.select();
+        }, 80);
+      }
+
+      function closeFolderEdit() {
+        folderEditModal.classList.remove("folder-edit-modal--open");
+        folderEditModal.setAttribute("aria-hidden", "true");
+        editingFolderId = null;
+      }
+
+	      function openFolderDelete() {
+	        if (activeFolderId === "all") return;
+	        const folder = getFolder(activeFolderId);
+	        const meetingCount = getFolderMeetingCount(folder.id);
+	        deletingFolderId = folder.id;
+	        folderDeleteDescription.textContent = meetingCount > 0
+	          ? `确定删除“${folder.name}”文件夹吗？其中 ${meetingCount} 条会议记录将一并删除，删除后不可恢复。`
+	          : `确定删除“${folder.name}”文件夹吗？删除后不可恢复。`;
+	        folderDeleteModal.classList.add("folder-delete-modal--open");
+	        folderDeleteModal.setAttribute("aria-hidden", "false");
+	        window.setTimeout(() => document.querySelector("#folder-delete-cancel").focus(), 80);
+	      }
+
+	      function closeFolderDelete() {
+	        folderDeleteModal.classList.remove("folder-delete-modal--open");
+	        folderDeleteModal.setAttribute("aria-hidden", "true");
+	        deletingFolderId = null;
+	      }
+
+	      function confirmFolderDelete() {
+	        if (!deletingFolderId || deletingFolderId === "all") {
+	          closeFolderDelete();
+	          return;
+	        }
+
+	        const folderId = deletingFolderId;
+	        historyItems
+	          .filter((item) => item.dataset.folderId === folderId)
+	          .forEach((item) => item.remove());
+	        historyItems = historyItems.filter((item) => item.dataset.folderId !== folderId);
+	        folders = folders.filter((folder) => folder.id !== folderId);
+	        activeHistoryItem = null;
+	        activeHistoryMenuItem = null;
+	        deletingFolderId = null;
+	        folderDeleteModal.classList.remove("folder-delete-modal--open");
+	        folderDeleteModal.setAttribute("aria-hidden", "true");
+	        selectFolder("all");
+	      }
+
+      function renderFolders() {
+        folderTabs.replaceChildren();
+        folders.filter((folder) => !folder.fixed).forEach((folder) => {
+          const card = document.createElement("article");
+          const top = document.createElement("button");
+          const icon = document.createElement("span");
+          const copy = document.createElement("span");
+          const name = document.createElement("h3");
+          const count = document.createElement("p");
+          card.className = "folder-card";
+          top.className = "folder-card-top";
+          top.type = "button";
+          top.setAttribute("aria-label", `打开${folder.name}`);
+          icon.className = "file-icon folder-file-icon";
+          name.textContent = folder.name;
+          count.textContent = `${getFolderMeetingCount(folder.id)} 条会议`;
+          copy.append(name, count);
+          top.append(icon, copy);
+          top.addEventListener("click", () => selectFolder(folder.id));
+          card.append(top);
+          folderTabs.append(card);
+        });
+
+        const createCard = document.createElement("button");
+        const createIcon = document.createElement("span");
+        const createCopy = document.createElement("span");
+        const createName = document.createElement("strong");
+        const createHint = document.createElement("small");
+        createCard.className = "folder-card folder-card--create";
+        createCard.type = "button";
+        createCard.id = "create-folder";
+        createIcon.className = "file-icon folder-file-icon folder-file-icon--create";
+        createName.textContent = "新建文件夹";
+        createHint.textContent = "整理会议记录";
+        createCopy.append(createName, createHint);
+        createCard.append(createIcon, createCopy);
+        createCard.addEventListener("click", () => openFolderEdit());
+        folderTabs.append(createCard);
+      }
+
+      function openMoveMeeting(item) {
+        pendingMoveItem = item;
+        moveMeetingTitle.textContent = `“${item.dataset.title}”移动后将在目标文件夹中查看，一级列表不再展示。`;
+        moveFolderList.replaceChildren();
+
+        const targets = [{ id: "", name: "未分类" }, ...folders.filter((folder) => !folder.fixed)];
+        targets.forEach((folder) => {
+          const option = document.createElement("button");
+          const label = document.createElement("strong");
+          const state = document.createElement("span");
+          const isCurrent = (item.dataset.folderId || "") === folder.id;
+          option.className = "move-folder-item";
+          option.type = "button";
+          label.textContent = folder.name;
+          state.textContent = isCurrent ? "当前所在" : "移动到这里";
+          option.append(label, state);
+          option.addEventListener("click", () => {
+            pendingMoveItem.dataset.folderId = folder.id;
+            moveMeetingModal.classList.remove("move-meeting-modal--open");
+            moveMeetingModal.setAttribute("aria-hidden", "true");
+            pendingMoveItem = null;
+            renderFolders();
+            renderHistoryScope();
+            renderHistoryList();
+          });
+          moveFolderList.append(option);
+        });
+        moveMeetingModal.classList.add("move-meeting-modal--open");
+        moveMeetingModal.setAttribute("aria-hidden", "false");
+      }
+
+      function renderHistoryList() {
+        const keyword = historySearch.value.trim().toLowerCase();
+        const matchesKeyword = (item) => (item.dataset.title + " " + item.dataset.meta).toLowerCase().includes(keyword);
+        const isRoot = activeFolderId === "all";
+        const unclassifiedMatches = historyItems.filter((item) => !item.dataset.folderId && matchesKeyword(item));
+        const folderMatches = historyItems.filter((item) => item.dataset.folderId === activeFolderId && matchesKeyword(item));
+        const matchedCount = isRoot ? unclassifiedMatches.length : folderMatches.length;
+        const visibleItems = new Set();
+
+        if (isRoot) {
+          unclassifiedMatches.slice(0, shownHistoryCount).forEach((item) => visibleItems.add(item));
+        } else {
+          folderMatches.slice(0, shownHistoryCount).forEach((item) => visibleItems.add(item));
+        }
+
+        historyItems.forEach((item) => {
+          item.querySelector(".history-category-badge")?.remove();
+          if (typeof v11UpdateHistoryBadge === "function") v11UpdateHistoryBadge(item);
+          item.classList.toggle("history-item--inside-folder", !isRoot);
+          item.hidden = !visibleItems.has(item);
+        });
+
+        historyList.querySelectorAll(".history-section-label").forEach((label) => label.remove());
+        if (isRoot) {
+          const appendGroup = (label, count, kind, items) => {
+            const visibleGroupItems = items.filter((item) => visibleItems.has(item));
+            if (!visibleGroupItems.length) return;
+            const heading = document.createElement("div");
+            const title = document.createElement("strong");
+            const amount = document.createElement("span");
+            heading.className = `history-section-label history-section-label--${kind}`;
+            title.textContent = label;
+            amount.textContent = `${count} 条`;
+            heading.append(title, amount);
+            historyList.append(heading);
+            visibleGroupItems.forEach((item) => historyList.append(item));
+          };
+          appendGroup("未归类会议", unclassifiedMatches.length, "unclassified", unclassifiedMatches);
+        } else {
+          folderMatches.filter((item) => visibleItems.has(item)).forEach((item) => historyList.append(item));
+        }
+
+        historyItems.filter((item) => !visibleItems.has(item)).forEach((item) => historyList.append(item));
+
+        const folderName = getFolder().name;
+        const folderIsEmpty = !isRoot && getFolderMeetingCount(activeFolderId) === 0;
+        folderEmptyTitle.textContent = folderIsEmpty ? "该文件夹暂无会议" : "未找到相关会议";
+        folderEmptyDesc.textContent = folderIsEmpty
+          ? "可返回历史记录，长按未归类会议并拖入该文件夹。"
+          : `“${folderName}”中没有匹配当前关键词的会议。`;
+        folderEmptyState.hidden = isRoot || matchedCount > 0;
+        historyList.append(folderEmptyState);
+        historyEmpty.textContent = keyword ? "没有找到相关会议" : "暂无未归类会议";
+        historyEmpty.classList.toggle("empty-state--visible", isRoot && matchedCount === 0);
+        loadMoreHistory.hidden = matchedCount <= shownHistoryCount;
+      }
+
+      function bindHistoryItem(item) {
+        item.addEventListener("click", () => {
+          if (item.dataset.dragJustEnded === "true") {
+            item.dataset.dragJustEnded = "false";
+            return;
+          }
+          openHistoryItemDetail(item);
+        });
+        const menu = item.querySelector(".dot-menu");
+        menu.setAttribute("role", "button");
+        menu.setAttribute("tabindex", "0");
+        menu.setAttribute("aria-label", `更多操作：${item.dataset.title}`);
+        const openMore = (event) => {
+          event.stopPropagation();
+          openHistoryMore(item);
+        };
+        menu.addEventListener("click", openMore);
+        menu.addEventListener("keydown", (event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            openMore(event);
+          }
+        });
+
+        item.addEventListener("pointerdown", (event) => {
+          if (event.target.closest(".dot-menu")) return;
+          beginMeetingPress(item, event);
+        });
+      }
+
+      let activeHistoryMenuItem = null;
+
+      function openHistoryItemDetail(item) {
+        openDetail({
+          title: item.dataset.title,
+          meta: item.dataset.meta,
+          from: "history",
+          template: item.dataset.meta.includes("头脑风暴") ? "brainstorm" : item.dataset.meta.includes("图文纪要") ? "visual" : "standard",
+          historyItem: item,
+        });
+      }
+
+      function openHistoryMore(item) {
+        activeHistoryMenuItem = item;
+        historyMoreTitle.textContent = item.dataset.title;
+        const canEdit = !item.dataset.relationship || item.dataset.relationship === "own";
+        ["#history-more-edit", "#history-more-export", "#history-more-delete"].forEach((selector) => {
+          document.querySelector(selector).hidden = !canEdit;
+        });
+        openModal(historyMoreModal, "history-more-modal--open");
+      }
+
+      function closeHistoryMore() {
+        closeModal(historyMoreModal, "history-more-modal--open");
+      }
+
+      historyItems.forEach((item) => {
+        if (/可信数据空间|数据资产|数据产品|数据授权|数据合规/.test(item.dataset.title)) item.dataset.folderId = "folder-trust";
+        if (/项目例会|周会|研发排期|交付风险/.test(item.dataset.title)) item.dataset.folderId = "folder-project";
+        bindHistoryItem(item);
+      });
+
+      function closeMoveMeeting() {
+        moveMeetingModal.classList.remove("move-meeting-modal--open");
+        moveMeetingModal.setAttribute("aria-hidden", "true");
+        pendingMoveItem = null;
+      }
+
+      function currentAiScope() {
+        const folder = getFolder();
+        return {
+          name: folder.name,
+          count: getFolderMeetingCount(folder.id),
+        };
+      }
+
+      function openFolderAi() {
+        const scope = currentAiScope();
+        const activeTask = aiConversationHistory.find((task) => task.id === activeAiHistoryId);
+        folderAiScope.textContent = activeTask
+          ? `历史会话 · ${activeTask.scope}`
+          : `问询范围：${scope.name} · ${scope.count} 条会议`;
+        folderAiInput.placeholder = "发消息或按住说话";
+        folderAiModal.classList.add("folder-ai-modal--open");
+        folderAiModal.setAttribute("aria-hidden", "false");
+      }
+
+      function closeFolderAi() {
+        closeAiSessionDrawer();
+        folderAiModal.classList.remove("folder-ai-modal--open");
+        folderAiModal.setAttribute("aria-hidden", "true");
+      }
+
+      function openAiSessionDrawer() {
+        saveCurrentAiConversation();
+        renderAiHistoryTasks();
+        aiSessionDrawer.classList.add("ai-session-drawer--open");
+        aiSessionDrawer.setAttribute("aria-hidden", "false");
+      }
+
+      function closeAiSessionDrawer() {
+        aiSessionDrawer.classList.remove("ai-session-drawer--open");
+        aiSessionDrawer.setAttribute("aria-hidden", "true");
+      }
+
+      function getCurrentAiMessages() {
+        return Array.from(folderAiMessages.querySelectorAll(".folder-ai-message:not(.folder-ai-message--loading)"))
+          .map((message) => ({ role: message.dataset.role, text: message.textContent.trim() }))
+          .filter((message) => message.role && message.text);
+      }
+
+      function saveCurrentAiConversation() {
+        const messages = getCurrentAiMessages();
+        const firstQuestion = messages.find((message) => message.role === "user");
+        if (!firstQuestion) return;
+        const scope = currentAiScope();
+        const existing = aiConversationHistory.find((task) => task.id === activeAiHistoryId);
+        if (existing) {
+          existing.messages = messages;
+          existing.title = firstQuestion.text.replace(/语音消息\s*·\s*/, "语音问询 ").slice(0, 20);
+          existing.time = "刚刚";
+          return;
+        }
+        const task = {
+          id: `ai-task-${Date.now()}`,
+          title: firstQuestion.text.replace(/语音消息\s*·\s*/, "语音问询 ").slice(0, 20),
+          time: "刚刚",
+          scope: scope.name,
+          messages,
+        };
+        aiConversationHistory.unshift(task);
+        activeAiHistoryId = task.id;
+      }
+
+      function startNewAiConversation() {
+        saveCurrentAiConversation();
+        activeAiHistoryId = null;
+        folderAiMessages.replaceChildren();
+        folderAiInput.value = "";
+        const scope = currentAiScope();
+        folderAiScope.textContent = `问询范围：${scope.name} · ${scope.count} 条会议`;
+        closeAiSessionDrawer();
+        folderAiConversation.scrollTop = 0;
+      }
+
+      function loadAiHistoryTask(task) {
+        activeAiHistoryId = task.id;
+        folderAiMessages.replaceChildren();
+        task.messages.forEach((message) => appendAiMessage(message.text, message.role));
+        folderAiScope.textContent = `历史会话 · ${task.scope}`;
+        closeAiSessionDrawer();
+      }
+
+      function renderAiHistoryTasks() {
+        aiSessionHistoryList.replaceChildren();
+        if (!aiConversationHistory.length) {
+          const empty = document.createElement("div");
+          empty.className = "ai-history-empty";
+          empty.textContent = "暂无历史会话";
+          aiSessionHistoryList.append(empty);
+          return;
+        }
+        aiConversationHistory.forEach((task) => {
+          const button = document.createElement("button");
+          const title = document.createElement("strong");
+          const time = document.createElement("time");
+          const scope = document.createElement("span");
+          button.className = "ai-history-task" + (task.id === activeAiHistoryId ? " ai-history-task--active" : "");
+          button.type = "button";
+          title.textContent = task.title;
+          time.textContent = task.time;
+          scope.textContent = `问询范围：${task.scope} · ${task.messages.length} 条消息`;
+          button.append(title, time, scope);
+          button.addEventListener("click", () => loadAiHistoryTask(task));
+          aiSessionHistoryList.append(button);
+        });
+      }
+
+      function appendAiMessage(text, role, loading = false) {
+        const message = document.createElement("div");
+        message.className = `folder-ai-message folder-ai-message--${role}` + (loading ? " folder-ai-message--loading" : "");
+        message.dataset.role = role;
+        message.textContent = text;
+        folderAiMessages.append(message);
+        folderAiConversation.scrollTop = folderAiConversation.scrollHeight;
+        return message;
+      }
+
+      function buildAiResponse(question) {
+        const scope = currentAiScope();
+        if (question.includes("待办")) {
+          return `已筛选“${scope.name}”中的 ${scope.count} 条会议纪要。当前重点待办有：完善合作框架责任分工、确认数据授权边界、跟进产品排期与风险项。来源：05-26 可信数据空间合作框架、05-24 项目例会行动项确认。`;
+        }
+        if (question.includes("重点") || question.includes("总结")) {
+          return `本周重点集中在三个方向：可信数据空间合作方案进一步收敛；项目排期与跨部门责任人需要确认；数据合规和交付风险仍需持续跟进。以上结论仅来自“${scope.name}”范围内的会议纪要。`;
+        }
+        if (question.includes("比对") || question.includes("不同")) {
+          return `可以。我会只在“${scope.name}”的 ${scope.count} 条会议中比对。请继续补充你想比较的主题、项目或时间范围，我会按共同点、差异、结论和待办四部分整理。`;
+        }
+        return `我已在“${scope.name}”的 ${scope.count} 条会议纪要中检索“${question}”。相关内容主要涉及合作框架、行动项和风险跟进；你可以继续指定会议名称或时间范围，我会给出更精确的来源。`;
+      }
+
+      function sendAiQuestion(question = folderAiInput.value.trim()) {
+        const normalized = question.trim();
+        if (!normalized) {
+          folderAiInput.focus();
+          return;
+        }
+        appendAiMessage(normalized, "user");
+        folderAiInput.value = "";
+        const loading = appendAiMessage("正在筛选当前范围内的会议纪要", "assistant", true);
+        window.setTimeout(() => {
+          loading.remove();
+          appendAiMessage(buildAiResponse(normalized), "assistant");
+        }, 720);
+      }
+
+      historySearch.addEventListener("input", () => {
+        shownHistoryCount = 10;
+        renderHistoryList();
+      });
+
+      loadMoreHistory.addEventListener("click", () => {
+        shownHistoryCount += 10;
+        renderHistoryList();
+      });
+
+      historyFolderBack.addEventListener("click", () => selectFolder("all"));
+      historyFolderTitleButton.addEventListener("click", () => {
+        if (activeFolderId !== "all") openFolderEdit(activeFolderId);
+      });
+	      historyFolderDelete.addEventListener("click", openFolderDelete);
+	      document.querySelector("#folder-delete-close").addEventListener("click", closeFolderDelete);
+	      document.querySelector("#folder-delete-cancel").addEventListener("click", closeFolderDelete);
+	      document.querySelector("#folder-delete-confirm").addEventListener("click", confirmFolderDelete);
+      document.querySelector("#folder-empty-back").addEventListener("click", () => selectFolder("all"));
+      document.querySelector("#folder-edit-close").addEventListener("click", closeFolderEdit);
+      document.querySelector("#folder-edit-cancel").addEventListener("click", closeFolderEdit);
+      document.querySelector("#folder-edit-confirm").addEventListener("click", () => {
+        const name = folderNameInput.value.trim();
+        if (!name) {
+          folderNameInput.focus();
+          return;
+        }
+        if (editingFolderId) {
+          getFolder(editingFolderId).name = name;
+        } else {
+          const id = `folder-${Date.now()}`;
+          folders.push({ id, name });
+          activeFolderId = id;
+        }
+        closeFolderEdit();
+        shownHistoryCount = 10;
+        renderFolders();
+        renderHistoryScope();
+        renderHistoryList();
+      });
+      folderNameInput.addEventListener("keydown", (event) => {
+        if (event.key === "Enter") document.querySelector("#folder-edit-confirm").click();
+      });
+      document.querySelector("#move-meeting-close").addEventListener("click", closeMoveMeeting);
+      document.querySelector("#history-more-close").addEventListener("click", closeHistoryMore);
+      document.querySelector("#history-more-move").addEventListener("click", () => {
+        const item = activeHistoryMenuItem;
+        closeHistoryMore();
+        if (item) openMoveMeeting(item);
+      });
+      document.querySelector("#history-more-edit").addEventListener("click", () => {
+        const item = activeHistoryMenuItem;
+        closeHistoryMore();
+        if (!item) return;
+        openHistoryItemDetail(item);
+        window.setTimeout(openDetailEditModal, 30);
+      });
+      document.querySelector("#history-more-export").addEventListener("click", () => {
+        const item = activeHistoryMenuItem;
+        closeHistoryMore();
+        if (!item) return;
+        openHistoryItemDetail(item);
+        openExportChoice();
+      });
+      document.querySelector("#history-more-delete").addEventListener("click", () => {
+        const item = activeHistoryMenuItem;
+        closeHistoryMore();
+        if (!item) return;
+        activeHistoryItem = item;
+        openModal(deleteMeetingModal, "delete-meeting-modal--open");
+      });
+
+      historyAiFab.addEventListener("click", () => {
+        if (historyAiFab.dataset.dragJustEnded === "true") {
+          historyAiFab.dataset.dragJustEnded = "false";
+          return;
+        }
+        openFolderAi();
+      });
+      document.querySelector("#folder-ai-back").addEventListener("click", closeFolderAi);
+      folderAiMore.addEventListener("click", openAiSessionDrawer);
+      document.querySelector("#ai-session-scrim").addEventListener("click", closeAiSessionDrawer);
+      document.querySelector("#ai-session-close").addEventListener("click", closeAiSessionDrawer);
+      document.querySelector("#ai-session-create").addEventListener("click", startNewAiConversation);
+      document.querySelector("#folder-ai-send").addEventListener("click", () => sendAiQuestion());
+      folderAiInput.addEventListener("keydown", (event) => {
+        if (event.key === "Enter") sendAiQuestion();
+      });
+
+      function setFolderAiVoiceMode(enabled) {
+        folderAiInputShell.classList.toggle("folder-ai-input--voice", enabled);
+        folderAiMode.classList.toggle("folder-ai-mode--keyboard", enabled);
+        folderAiMode.setAttribute("aria-label", enabled ? "切换到文字输入" : "切换到语音输入");
+        folderAiHold.hidden = !enabled;
+        if (!enabled) window.setTimeout(() => folderAiInput.focus(), 60);
+      }
+
+      folderAiMode.addEventListener("click", () => {
+        setFolderAiVoiceMode(!folderAiInputShell.classList.contains("folder-ai-input--voice"));
+      });
+
+      let voiceHoldStartedAt = 0;
+      folderAiHold.addEventListener("pointerdown", (event) => {
+        folderAiHold.setPointerCapture?.(event.pointerId);
+        voiceHoldStartedAt = Date.now();
+        folderAiHold.textContent = "松开发送";
+        folderAiHold.classList.add("folder-ai-hold--recording");
+        navigator.vibrate?.(16);
+      });
+
+      function finishVoiceHold(cancelled = false) {
+        if (!voiceHoldStartedAt) return;
+        const duration = Date.now() - voiceHoldStartedAt;
+        voiceHoldStartedAt = 0;
+        folderAiHold.textContent = "按住说话";
+        folderAiHold.classList.remove("folder-ai-hold--recording");
+        if (!cancelled && duration >= 350) {
+          const seconds = Math.max(1, Math.round(duration / 1000));
+          appendAiMessage(`语音消息 · 00:${String(seconds).padStart(2, "0")}`, "user");
+        }
+      }
+
+      folderAiHold.addEventListener("pointerup", () => finishVoiceHold());
+      folderAiHold.addEventListener("pointercancel", () => finishVoiceHold(true));
+      document.querySelectorAll(".folder-ai-suggestions button").forEach((button) => {
+        button.addEventListener("click", () => sendAiQuestion(button.querySelector("strong").textContent.trim()));
+      });
+
+      let meetingPress = null;
+
+      function renderFolderDropTargets() {
+        folderDropTargets.replaceChildren();
+        folders.filter((folder) => !folder.fixed).forEach((folder) => {
+          const target = document.createElement("button");
+          const icon = document.createElement("span");
+          const name = document.createElement("span");
+          target.type = "button";
+          target.dataset.dropFolder = folder.id;
+          icon.className = "file-icon folder-file-icon";
+          name.textContent = folder.name;
+          target.append(icon, name);
+          folderDropTargets.append(target);
+        });
+      }
+
+      function positionMeetingGhost(clientX, clientY) {
+        if (!meetingPress?.ghost) return;
+        const phoneRect = document.querySelector(".phone-screen").getBoundingClientRect();
+        const x = Math.max(8, Math.min(phoneRect.width - meetingPress.ghost.offsetWidth - 8, clientX - phoneRect.left - meetingPress.ghost.offsetWidth / 2));
+        const y = Math.max(56, Math.min(phoneRect.height - meetingPress.ghost.offsetHeight - 24, clientY - phoneRect.top - 28));
+        meetingPress.ghost.style.transform = `translate3d(${x}px, ${y}px, 0) scale(1.02)`;
+      }
+
+      function activateMeetingDrag() {
+        if (!meetingPress) return;
+        const ghost = meetingPress.item.cloneNode(true);
+        ghost.className = "meeting-drag-ghost";
+        ghost.removeAttribute("id");
+        document.querySelector(".phone-screen").append(ghost);
+        meetingPress.ghost = ghost;
+        meetingPress.active = true;
+        navigator.vibrate?.(18);
+        meetingPress.item.classList.add("history-item--drag-source");
+        renderFolderDropTargets();
+        folderDropTray.classList.add("folder-drop-tray--open");
+        folderDropTray.setAttribute("aria-hidden", "false");
+        positionMeetingGhost(meetingPress.lastX, meetingPress.lastY);
+      }
+
+      function beginMeetingPress(item, event) {
+        window.clearTimeout(meetingPress?.timer);
+        meetingPress = {
+          item,
+          pointerId: event.pointerId,
+          startX: event.clientX,
+          startY: event.clientY,
+          lastX: event.clientX,
+          lastY: event.clientY,
+          active: false,
+        };
+        item.setPointerCapture?.(event.pointerId);
+        meetingPress.timer = window.setTimeout(activateMeetingDrag, 480);
+      }
+
+      document.addEventListener("pointermove", (event) => {
+        if (!meetingPress || event.pointerId !== meetingPress.pointerId) return;
+        meetingPress.lastX = event.clientX;
+        meetingPress.lastY = event.clientY;
+        const movement = Math.hypot(event.clientX - meetingPress.startX, event.clientY - meetingPress.startY);
+        if (!meetingPress.active && movement > 10) {
+          window.clearTimeout(meetingPress.timer);
+          meetingPress = null;
+          return;
+        }
+        if (!meetingPress.active) return;
+        event.preventDefault();
+        positionMeetingGhost(event.clientX, event.clientY);
+        const target = document.elementFromPoint(event.clientX, event.clientY)?.closest("[data-drop-folder]");
+        folderDropTargets.querySelectorAll("[data-drop-folder]").forEach((item) => item.classList.toggle("folder-drop-target--active", item === target));
+      }, { passive: false });
+
+      document.addEventListener("pointerup", (event) => {
+        if (!meetingPress || event.pointerId !== meetingPress.pointerId) return;
+        window.clearTimeout(meetingPress.timer);
+        if (meetingPress.active) {
+          const target = document.elementFromPoint(event.clientX, event.clientY)?.closest("[data-drop-folder]");
+          if (target) meetingPress.item.dataset.folderId = target.dataset.dropFolder;
+          meetingPress.item.dataset.dragJustEnded = "true";
+          meetingPress.item.classList.remove("history-item--drag-source");
+          meetingPress.ghost?.remove();
+          folderDropTray.classList.remove("folder-drop-tray--open");
+          folderDropTray.setAttribute("aria-hidden", "true");
+          renderFolders();
+          renderHistoryScope();
+          renderHistoryList();
+        }
+        meetingPress = null;
+      });
+
+      let aiDrag = null;
+      historyAiFab.addEventListener("pointerdown", (event) => {
+        const phoneRect = document.querySelector(".phone-screen").getBoundingClientRect();
+        const fabRect = historyAiFab.getBoundingClientRect();
+        historyAiFab.setPointerCapture?.(event.pointerId);
+        historyAiFab.style.left = `${fabRect.left - phoneRect.left}px`;
+        historyAiFab.style.top = `${fabRect.top - phoneRect.top}px`;
+        historyAiFab.style.right = "auto";
+        aiDrag = {
+          pointerId: event.pointerId,
+          startX: event.clientX,
+          startY: event.clientY,
+          offsetX: event.clientX - fabRect.left,
+          offsetY: event.clientY - fabRect.top,
+          moved: false,
+        };
+      });
+
+      historyAiFab.addEventListener("pointermove", (event) => {
+        if (!aiDrag || event.pointerId !== aiDrag.pointerId) return;
+        const phoneRect = document.querySelector(".phone-screen").getBoundingClientRect();
+        const movement = Math.hypot(event.clientX - aiDrag.startX, event.clientY - aiDrag.startY);
+        if (movement > 5) aiDrag.moved = true;
+        if (!aiDrag.moved) return;
+        event.preventDefault();
+        const x = Math.max(4, Math.min(phoneRect.width - historyAiFab.offsetWidth - 4, event.clientX - phoneRect.left - aiDrag.offsetX));
+        const y = Math.max(72, Math.min(phoneRect.height - historyAiFab.offsetHeight - 96, event.clientY - phoneRect.top - aiDrag.offsetY));
+        historyAiFab.style.left = `${x}px`;
+        historyAiFab.style.top = `${y}px`;
+        historyAiFab.classList.add("history-ai-fab--dragging");
+      });
+
+      historyAiFab.addEventListener("pointerup", (event) => {
+        if (!aiDrag || event.pointerId !== aiDrag.pointerId) return;
+        if (aiDrag.moved) {
+          const phoneRect = document.querySelector(".phone-screen").getBoundingClientRect();
+          const fabRect = historyAiFab.getBoundingClientRect();
+          const snapLeft = fabRect.left + fabRect.width / 2 < phoneRect.left + phoneRect.width / 2;
+          historyAiFab.style.left = snapLeft ? "4px" : `${phoneRect.width - historyAiFab.offsetWidth - 4}px`;
+          historyAiFab.dataset.dragJustEnded = "true";
+        }
+        historyAiFab.classList.remove("history-ai-fab--dragging");
+        aiDrag = null;
+      });
+
+      openPosterPreview.addEventListener("click", () => {
+        posterModal.classList.add("poster-modal--open");
+        posterModal.setAttribute("aria-hidden", "false");
+      });
+
+      document.querySelector("#poster-modal-close").addEventListener("click", closePosterPreview);
+      document.querySelector("#poster-close-button").addEventListener("click", closePosterPreview);
+
+      renderFolders();
+      renderHistoryScope();
+      renderHistoryList();
+    </script>
+    <script src="./v11.js"></script>
+  </body>
+</html>

@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>白鸽慧译一期 HTML 原型</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <aside class="context-panel">
+        <section class="context-card hero-card">
+          <p class="eyebrow">App Prototype</p>
+          <h1>白鸽慧译</h1>
+          <p class="hero-copy">首页聚焦录音，历史先检索再进入详情，设置只保留设备连接和设备名称。</p>
+        </section>
+
+        <section class="context-card">
+          <p class="eyebrow">Flow</p>
+          <ul class="context-list">
+            <li>点击开始后进入录音态，显示暂停和结束。</li>
+            <li>结束录音后弹出模板选择，默认标准会议纪要。</li>
+            <li>确认后进入会议纪要详情，默认展示 AI 纪要。</li>
+            <li>历史记录支持模糊搜索，点击列表项进入详情。</li>
+          </ul>
+        </section>
+
+        <section class="context-card">
+          <p class="eyebrow">Template Modes</p>
+          <div class="template-preview-list">
+            <article class="template-preview">
+              <strong>标准会议纪要</strong>
+              <span>正式会议、项目例会、评审会</span>
+            </article>
+            <article class="template-preview">
+              <strong>图文纪要</strong>
+              <span>群内同步、项目汇报、快速浏览</span>
+            </article>
+            <article class="template-preview">
+              <strong>头脑风暴</strong>
+              <span>创意讨论、方案共创、需求发散</span>
+            </article>
+          </div>
+        </section>
+      </aside>
+
+      <main class="prototype-stage">
+        <section class="phone-grid">
+          <article class="phone-frame">
+            <div class="phone-screen">
+              <header class="status-bar">
+                <span>9:41</span>
+                <div class="status-icons" aria-hidden="true"><span></span><span></span><span></span></div>
+              </header>
+
+              <section class="view-header">
+                <div>
+                  <p class="eyebrow">Home</p>
+                  <h2>首页</h2>
+                </div>
+                <button class="device-pill device-pill--ok" type="button"><span></span>设备正常</button>
+              </section>
+
+              <section class="home-hero">
+                <div class="home-copy">
+                  <h3>白鸽慧译</h3>
+                  <p>进入页面后先看到录音入口，弱化说明文字，把所有注意力收拢到开始录音。</p>
+                </div>
+                <div class="signal-cluster" aria-hidden="true"><span></span><span></span><span></span></div>
+              </section>
+
+              <section class="glass-panel recorder-panel">
+                <div class="panel-topline"><span>今日会议</span><strong>00:00:00</strong></div>
+                <div class="recorder-orb">
+                  <div class="orb-rings" aria-hidden="true"><span></span><span></span><span></span></div>
+                  <button class="primary-orb" type="button">暂停</button>
+                </div>
+                <div class="recorder-meta">
+                  <article><span>当前状态</span><strong>录音中</strong></article>
+                  <article><span>实时转写</span><strong>3 秒内回传</strong></article>
+                  <article><span>设备链路</span><strong>BLE 已连接</strong></article>
+                </div>
+                <div class="recorder-actions">
+                  <button class="secondary-action" type="button">结束</button>
+                  <button class="ghost-action" type="button">异常提示</button>
+                </div>
+              </section>
+
+              <section class="status-strip">
+                <article class="strip-card"><span>待开始</span><strong>仅显示开始录音按钮</strong></article>
+                <article class="strip-card strip-card--muted"><span>暂停中</span><strong>主按钮切为继续，声纹停止</strong></article>
+              </section>
+
+              <section class="toast-card toast-card--error">
+                <div class="toast-dot"></div>
+                <div>
+                  <strong>硬件连接已断开，正在重连...</strong>
+                  <p>失败后暂停录音并保留已录音数据，引导前往设置页处理。</p>
+                </div>
+              </section>
+
+              <nav class="bottom-nav" aria-label="底部导航">
+                <button class="nav-item nav-item--active" type="button"><span class="nav-icon nav-icon--home"></span>首页</button>
+                <button class="nav-item" type="button"><span class="nav-icon nav-icon--history"></span>历史</button>
+                <button class="nav-item" type="button"><span class="nav-icon nav-icon--settings"></span>设置</button>
+              </nav>
+            </div>
+          </article>
+
+          <article class="phone-frame">
+            <div class="phone-screen">
+              <header class="status-bar">
+                <span>9:41</span>
+                <div class="status-icons" aria-hidden="true"><span></span><span></span><span></span></div>
+              </header>
+
+              <section class="view-header">
+                <div>
+                  <p class="eyebrow">History</p>
+                  <h2>历史记录</h2>
+                </div>
+                <button class="text-link" type="button">近 10 条</button>
+              </section>
+
+              <section class="glass-panel search-panel">
+                <input type="search" placeholder="搜索会议标题、日期" aria-label="搜索会议标题或日期" />
+                <button class="search-action" type="button">搜索</button>
+              </section>
+
+              <section class="history-stack">
+                <article class="history-row"><div class="history-badge">图文纪要</div><div class="history-content"><strong>可信数据空间合作框架同步会</strong><p>余雪薇 · 06-16 14:20 · 01:12:08</p></div><span class="history-arrow"></span></article>
+                <article class="history-row"><div class="history-badge history-badge--plain">会议纪要</div><div class="history-content"><strong>数据接入周会行动项确认</strong><p>林舟 · 06-15 18:00 · 00:42:31</p></div><span class="history-arrow"></span></article>
+                <article class="history-row"><div class="history-badge history-badge--warm">头脑风暴</div><div class="history-content"><strong>渠道增长创意脑暴</strong><p>秦露 · 06-15 15:40 · 00:56:14</p></div><span class="history-arrow"></span></article>
+                <article class="history-row"><div class="history-badge history-badge--plain">会议纪要</div><div class="history-content"><strong>交付风险复盘会</strong><p>纪然 · 06-14 17:30 · 00:36:18</p></div><span class="history-arrow"></span></article>
+                <article class="history-row"><div class="history-badge">图文纪要</div><div class="history-content"><strong>客户访谈整理与共识沉淀</strong><p>沈砚 · 06-13 11:00 · 00:47:59</p></div><span class="history-arrow"></span></article>
+              </section>
+
+              <button class="more-button" type="button">查看更多 10 条</button>
+
+              <section class="empty-card">
+                <span class="empty-icon"></span>
+                <div><strong>没有找到相关会议</strong><p>按标题或日期进行模糊搜索，无结果时保持明确反馈。</p></div>
+              </section>
+
+              <nav class="bottom-nav" aria-label="底部导航">
+                <button class="nav-item" type="button"><span class="nav-icon nav-icon--home"></span>首页</button>
+                <button class="nav-item nav-item--active" type="button"><span class="nav-icon nav-icon--history"></span>历史</button>
+                <button class="nav-item" type="button"><span class="nav-icon nav-icon--settings"></span>设置</button>
+              </nav>
+            </div>
+          </article>
+
+          <article class="phone-frame phone-frame--wide">
+            <div class="phone-screen">
+              <header class="status-bar">
+                <span>9:41</span>
+                <div class="status-icons" aria-hidden="true"><span></span><span></span><span></span></div>
+              </header>
+
+              <section class="detail-header">
+                <button class="icon-button icon-button--back" type="button"></button>
+                <div class="detail-title">
+                  <p class="eyebrow">Meeting Detail</p>
+                  <h2>可信数据空间合作框架同步会</h2>
+                </div>
+                <button class="icon-button icon-button--more" type="button"></button>
+              </section>
+
+              <section class="meeting-meta">
+                <span>参与人 6 人</span><span>06-16 14:20</span><span>图文纪要</span><span>01:12:08</span>
+              </section>
+
+              <section class="glass-panel audio-panel">
+                <div class="audio-times"><strong>12:38</strong><span>/ 72:08</span></div>
+                <div class="audio-track"><span class="audio-track__progress"></span></div>
+                <div class="audio-controls">
+                  <button class="player-key" type="button">15</button>
+                  <button class="player-key player-key--play" type="button"></button>
+                  <button class="player-key" type="button">15</button>
+                  <button class="speed-chip" type="button">1.25x</button>
+                </div>
+              </section>
+
+              <section class="tab-strip">
+                <button class="tab-chip">转写</button>
+                <button class="tab-chip tab-chip--active">AI 纪要</button>
+                <button class="template-chip" type="button">图文纪要</button>
+              </section>
+
+              <section class="summary-layout">
+                <article class="summary-hero">
+                  <p class="summary-kicker">一句话总结</p>
+                  <h3>先完成一期最小闭环，再验证设备稳定性与纪要模板切换体验。</h3>
+                  <p>当前模板保留会议信息摘要、缩略摘要长图和文字版会议纪要，缩略图右上角提供修改与放大入口。</p>
+                </article>
+
+                <section class="summary-image-card">
+                  <div class="image-card-toolbar">
+                    <span>会议信息摘要图</span>
+                    <div class="image-card-actions"><button type="button">修改</button><button type="button">放大</button></div>
+                  </div>
+                  <div class="summary-image">
+                    <div class="summary-image__header">
+                      <strong>可信数据空间合作框架同步会</strong>
+                      <span>以一期最小闭环验证录音、转写和 AI 纪要链路</span>
+                    </div>
+                    <div class="summary-image__grid">
+                      <article><span>01</span><strong>背景与目标</strong><p>首页聚焦录音，降低学习成本，用户进入即可开始。</p></article>
+                      <article><span>02</span><strong>核心问题</strong><p>蓝牙连接状态、模板切换反馈和摘要图渲染需统一处理。</p></article>
+                      <article><span>03</span><strong>关键结论</strong><p>详情页只保留转写与 AI 纪要双 Tab，默认进入 AI 纪要。</p></article>
+                      <article><span>04</span><strong>行动计划</strong><p>先落一期原型，再联调阿里云转写、通义千问和渲染引擎。</p></article>
+                    </div>
+                    <div class="summary-image__footer">内容由 AI 生成，仅供参考</div>
+                  </div>
+                </section>
+
+                <section class="summary-sections">
+                  <article class="summary-block"><span>核心要点</span><ul><li>录音结束后必须先填写或跳过标题，再进入模板选择弹窗。</li><li>若切换到不同模板，立即展示“正在生成纪要...”骨架反馈。</li><li>摘要图失败不影响文字版纪要阅读，需提供占位与重试入口。</li></ul></article>
+                  <article class="summary-block"><span>关键结论</span><ul><li>底部导航一期仅保留首页、历史、设置。</li><li>发言人采用自动编号，不支持自定义姓名。</li></ul></article>
+                  <article class="summary-block"><span>后续行动</span><ul><li>首页录音态与异常态视觉稿联调，负责人：余雪薇，时间：06-18。</li><li>图文纪要摘要图接口打样，负责人：未明确，时间：06-20。</li></ul></article>
+                  <article class="summary-block"><span>待确认事项</span><ul><li>蓝牙断连重试过程中是否需要局部锁定暂停按钮。</li><li>摘要图编辑入口二期是否保留原位覆盖式编辑。</li></ul></article>
+                </section>
+
+                <section class="transcript-card">
+                  <div class="transcript-head"><span>转写示意</span><button type="button">切换到转写</button></div>
+                  <article class="transcript-row"><strong>发言人 1 · 00:12</strong><p>一期先把录音到纪要生成的路径跑通，其他能力后续再扩展。</p></article>
+                  <article class="transcript-row"><strong>发言人 2 · 01:03</strong><p>图文纪要必须同时保留摘要图和文字版内容，不能只有图片。</p></article>
+                </section>
+              </section>
+            </div>
+          </article>
+
+          <article class="phone-frame">
+            <div class="phone-screen">
+              <header class="status-bar">
+                <span>9:41</span>
+                <div class="status-icons" aria-hidden="true"><span></span><span></span><span></span></div>
+              </header>
+
+              <section class="view-header">
+                <div><p class="eyebrow">Settings</p><h2>设置</h2></div>
+                <button class="device-pill device-pill--warn" type="button"><span></span>连接波动</button>
+              </section>
+
+              <section class="settings-stack">
+                <article class="glass-panel setting-card">
+                  <div class="setting-title"><span>硬件连接状态</span><strong>已连接</strong></div>
+                  <div class="device-metrics">
+                    <article><span>连接状态</span><strong>绿灯 + 已连接</strong></article>
+                    <article><span>电量</span><strong>82%</strong></article>
+                    <article><span>信号强度</span><strong>74%</strong></article>
+                  </div>
+                </article>
+                <article class="glass-panel setting-card">
+                  <div class="setting-title"><span>设备名称</span><strong>支持 1-20 字</strong></div>
+                  <label class="name-field"><span>当前设备</span><input type="text" value="白鸽会议录音笔 A01" /></label>
+                  <button class="save-button" type="button">保存名称</button>
+                </article>
+              </section>
+
+              <nav class="bottom-nav" aria-label="底部导航">
+                <button class="nav-item" type="button"><span class="nav-icon nav-icon--home"></span>首页</button>
+                <button class="nav-item" type="button"><span class="nav-icon nav-icon--history"></span>历史</button>
+                <button class="nav-item nav-item--active" type="button"><span class="nav-icon nav-icon--settings"></span>设置</button>
+              </nav>
+            </div>
+          </article>
+        </section>
+
+        <section class="flow-row">
+          <article class="overlay-card">
+            <div class="overlay-header"><p class="eyebrow">Step 1</p><h3>会议标题输入</h3></div>
+            <label class="name-field"><span>会议标题（选填）</span><input type="text" value="会议记录 2026-06-16" /></label>
+            <div class="overlay-actions"><button class="ghost-action" type="button">跳过</button><button class="secondary-action" type="button">确认</button></div>
+          </article>
+
+          <article class="overlay-card">
+            <div class="overlay-header"><p class="eyebrow">Step 2</p><h3>模板选择</h3></div>
+            <div class="option-stack">
+              <label class="option-card option-card--active"><input type="radio" name="template" checked /><div><strong>标准会议纪要</strong><span>适合正式会议、项目例会、评审会</span></div></label>
+              <label class="option-card"><input type="radio" name="template" /><div><strong>图文纪要</strong><span>适合群内同步、项目汇报、快速浏览</span></div></label>
+              <label class="option-card"><input type="radio" name="template" /><div><strong>头脑风暴</strong><span>适合创意讨论、方案共创、需求发散</span></div></label>
+            </div>
+            <div class="overlay-actions"><button class="ghost-action" type="button">取消</button><button class="secondary-action" type="button">确认模板</button></div>
+          </article>
+
+          <article class="overlay-card">
+            <div class="overlay-header"><p class="eyebrow">Step 3</p><h3>生成中状态</h3></div>
+            <div class="skeleton-sheet">
+              <div class="skeleton-line skeleton-line--title"></div><div class="skeleton-box"></div><div class="skeleton-line"></div><div class="skeleton-line"></div><div class="skeleton-line skeleton-line--short"></div>
+            </div>
+            <p class="skeleton-copy">正在生成纪要...</p>
+          </article>
+
+          <article class="overlay-card overlay-card--image">
+            <div class="overlay-header"><p class="eyebrow">Step 4</p><h3>摘要图放大层</h3></div>
+            <div class="lightbox-mock">
+              <button class="lightbox-close" type="button">关闭</button>
+              <div class="summary-image summary-image--full">
+                <div class="summary-image__header"><strong>可信数据空间合作框架同步会</strong><span>缩略图放大后覆盖展示完整长图</span></div>
+                <div class="summary-image__grid">
+                  <article><span>01</span><strong>背景与目标</strong><p>首页聚焦录音，减少不必要信息。</p></article>
+                  <article><span>02</span><strong>处理阶段</strong><p>详情页根据转写中、生成中、渲染中展示不同反馈。</p></article>
+                  <article><span>03</span><strong>模板约束</strong><p>相同模板不重新生成，不同模板需骨架态承接。</p></article>
+                  <article><span>04</span><strong>落地重点</strong><p>图文纪要同时包含摘要图、文字纪要和修改入口。</p></article>
+                </div>
+                <div class="summary-image__footer">内容由 AI 生成，仅供参考</div>
+              </div>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
