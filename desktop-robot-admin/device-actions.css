@@ -59,7 +59,7 @@ html[data-theme="dark"] #deviceDialog {
 #deviceDialog .unbind-copy { margin:18px 0 24px; line-height:1.8 }
 .unbind-controls { justify-content:flex-end; gap:10px }
 #deviceDialog .unbind-controls button { padding:9px 18px; background:var(--tray) }
-#deviceDialog .unbind-confirm { background:#d64051; color:#fff }
+#deviceDialog .unbind-controls .unbind-confirm { background:#cc3548; color:#fff }
 #deviceDialog .unbind-confirm:hover { background:#bc293c }
 @keyframes packBreathe { 50% { transform:translateY(-3px) } }
 @keyframes packShine { 50% { opacity:.38 } }
@@ -75,4 +75,24 @@ html[data-theme="dark"] #deviceDialog {
   #deviceDialog .pack-card { padding:9px }
   .pack-title>span { width:30px; height:30px }
   .pack-meta { margin-top:7px }
+}
+
+.association-list { display:grid; gap:12px; margin-top:18px }
+.association-row { display:flex; align-items:center; gap:16px; border:1px solid #dce9f8; border-radius:12px; padding:16px }
+.association-row .device-thumb { width:54px; height:54px; flex:none; object-fit:contain; border-radius:10px }
+.association-row div { flex:1; min-width:0; overflow-wrap:anywhere }
+.modal .association-row h3 { margin:0 0 4px }
+.association-row .secondary,.transfer-footer button { white-space:nowrap; padding:9px 16px }
+.association-row .secondary,.transfer-footer .secondary { color:#366fb7; border-color:#c9dcf3 }
+.transfer-footer { display:flex; justify-content:flex-end; gap:10px; border-top:1px solid #e1ebf5; padding-top:18px }
+.modal .transfer-footer .primary { background:#2873e3 }
+.modal .transfer-footer .primary:disabled { background:#dbe6f5; color:#607694; cursor:not-allowed }
+.modal .transfer-note { margin:16px 0; color:#546b88; overflow-wrap:anywhere }
+.modal .transfer-empty { padding:15px 0; margin:0 0 14px; color:#546b88 }
+html[data-theme="dark"] .association-row,html[data-theme="dark"] .transfer-footer { border-color:#374b67 }
+html[data-theme="dark"] .transfer-footer .primary:disabled { background:#253754; color:#b8c7df }
+@media(max-width:520px){
+  .association-row { gap:9px; padding:10px }
+  .association-row .device-thumb { width:38px; height:38px }
+  .association-row .secondary { padding:8px }
 }
