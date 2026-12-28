@@ -1,0 +1,96 @@
+[hidden] { display:none !important }
+:root {
+  --account-blue:#226ad6; --account-ink:#213958; --account-sub:#627998;
+  --account-line:#dfebf8; --account-bg:#fff; --account-soft:#edf5ff;
+}
+html[data-theme="dark"] {
+  --account-blue:#90c4ff; --account-ink:#f4f8ff; --account-sub:#c3d3ed;
+  --account-line:#354761; --account-bg:#141e30; --account-soft:#1b3151;
+}
+#login { overflow:auto; padding:25px 12px; align-items:safe center }
+#login .scan-card { width:min(402px,92vw); padding:34px 36px; color:var(--account-ink); border-radius:22px }
+.scan-brand { display:flex; align-items:center; justify-content:center; gap:10px; color:var(--account-blue); font-size:17px; font-weight:650 }
+#login h1 { margin:22px 0 16px; font-size:23px; line-height:1.4 }
+#login p { color:var(--account-sub); font-size:14px }
+.qr-frame { display:inline-flex; border:1px solid #dae6f7; border-radius:14px; padding:4px; background:white; margin-bottom:12px }
+#login .qr-frame img { width:clamp(162px,31vh,210px); height:auto; border-radius:0; display:block; max-width:65vw }
+#demoScan { margin-top:24px; width:100%; background:#246feb; font-weight:600; padding:13px }
+#demoScan:hover { background:#165ad4 }
+#demoUsers button,.session-menu button,#returnScan {
+  border:1px solid var(--account-line); color:var(--account-ink); background:var(--account-bg);
+  border-radius:12px; width:100%; padding:14px; text-align:left;
+}
+#demoUsers button { display:flex; align-items:center; gap:8px; margin:14px 0; font-size:16px; font-weight:600 }
+#demoUsers button:hover,.session-menu button:hover { background:var(--account-soft); border-color:var(--account-blue) }
+#demoUsers small,.binding-row small,.device-id { display:block; color:var(--account-sub); font-size:13px; line-height:1.5; font-weight:400 }
+#demoUsers .role-label { margin-left:auto }
+#returnScan { text-align:center; color:var(--account-blue); padding:8px; border:none; background:none; font-size:14px }
+.role-label { background:var(--account-soft); color:var(--account-blue); font-size:13px; font-weight:500; padding:3px 9px; border-radius:6px; white-space:nowrap }
+header .user { position:relative; color:var(--account-ink); z-index:6 }
+header .user summary { display:flex; gap:8px; align-items:center; cursor:pointer; list-style:none; font-size:14px }
+header .user summary::-webkit-details-marker { display:none }
+header .user .avatar { margin:0 }
+.session-menu { position:absolute; top:calc(100% + 12px); right:0; width:190px; background:var(--account-bg); border:1px solid var(--account-line); border-radius:12px; padding:8px; box-shadow:0 10px 30px #1839671f }
+.session-menu p,.session-menu button { padding:8px 10px; border:none; border-radius:7px }
+.session-menu p { color:var(--account-sub); border-bottom:1px solid var(--account-line); margin-bottom:4px }
+.device-id { margin:-4px 0 5px; font-size:12px }
+.account-tabs { display:flex; align-items:center; gap:26px; margin-bottom:26px; border-bottom:1px solid var(--account-line) }
+.account-tabs button { padding:6px 2px 14px; border:none; background:none; border-bottom:3px solid transparent; color:var(--account-sub); font-weight:550 }
+.account-tabs [aria-pressed=true] { color:var(--account-blue); border-color:var(--account-blue) }
+.binding-tools { display:flex; align-items:center; flex-wrap:wrap; gap:12px; padding-bottom:20px }
+.binding-tools input,.binding-tools select { font-size:14px; color:var(--account-ink); border:1px solid var(--account-line); background:var(--account-bg); border-radius:9px; padding:11px 13px; height:44px }
+.binding-tools input { flex:1; min-width:200px; max-width:370px }
+.binding-tools input::placeholder { color:var(--account-sub) }
+#bindingCount { margin-left:auto; color:var(--account-sub); font-size:14px }
+.binding-row { display:grid; grid-template-columns:minmax(165px,1.2fr) 1fr 1fr auto; align-items:center; gap:16px; font-size:15px; padding:18px 0; border-top:1px solid var(--account-line); color:var(--account-ink) }
+.binding-row:last-child { padding-bottom:0 }
+.binding-identity { display:flex; align-items:center; gap:14px }
+.binding-row img { width:54px; height:54px; object-fit:contain; background:white; border-radius:11px }
+.binding-row small { margin-top:4px }
+.binding-agent { overflow-wrap:anywhere }
+.binding-agent small { margin:0 0 4px }
+.binding-row .device-unbind { font-size:14px; border:1px solid #dc61654d; padding:8px 16px; border-radius:8px }
+@media(max-width:950px){
+  .binding-row { grid-template-columns:1fr 1fr }
+  .binding-row button { justify-self:end }
+}
+@media(max-width:560px){
+  #login .scan-card { padding:26px 18px }
+  #demoUsers button { padding:11px }
+  .binding-row { grid-template-columns:1fr }
+  .binding-row button { justify-self:start }
+}
+
+@media(max-width:720px) {
+  .shell .side { inset:auto 0 0; width:100%; height:68px; padding:4px 2px; display:flex; z-index:2; border-top:1px solid var(--account-line) }
+  .side .brand,.sidebar-toggle,.side .settings-arrow,.theme-label { display:none }
+  .shell .side .nav { display:grid; place-items:center; font-size:12px; padding:5px 0; margin:0; gap:3px; white-space:nowrap }
+  .shell .side .nav span:first-child { margin:0; font-size:18px }
+  .side .settings-submenu { position:absolute; bottom:70px; right:8px; background:var(--account-bg); border:1px solid var(--account-line); border-radius:12px; padding:6px; box-shadow:0 6px 18px #20315416 }
+  .shell .main { width:100%; margin:0; padding-bottom:68px; min-width:0 }
+  .main header { height:58px; padding:0 12px }
+  .header-actions { gap:9px }
+  .header-actions .theme-toggle { padding:8px }
+  header .user summary { gap:5px; font-size:13px }
+  .content { padding:18px 12px 32px }
+  .content h1 { font-size:21px }
+  .content .card { padding:14px }
+  .content .heading { flex-wrap:wrap; gap:12px; margin-bottom:18px }
+  .content .heading button { white-space:nowrap; font-size:14px }
+  .account-tabs { gap:20px; font-size:15px; margin-bottom:20px }
+  .binding-tools { gap:8px }
+  .binding-tools input { flex-basis:100% }
+  .binding-row { grid-template-columns:1fr auto; gap:9px }
+  .binding-row .binding-identity { grid-column:1; grid-row:1 }
+  .binding-row .device-unbind { grid-column:2; grid-row:1 }
+  .binding-row>div:nth-child(2),.binding-row .binding-agent { grid-column:1/-1; display:flex; gap:10px; align-items:center; font-size:14px }
+  .binding-row small { margin:0 }
+  .device-card-identity .device-thumb { width:45px; height:45px; flex-basis:45px }
+  .device-card-identity { gap:6px }
+  .device-card-info { padding-left:10px }
+  .device-card-top { gap:8px; grid-template-columns:minmax(155px,1fr) minmax(0,1fr) }
+  .device-card-actions { gap:6px }
+  .device-card-actions button { font-size:14px }
+  #chat iframe { height:calc(100dvh - 126px) }
+  .modal { padding:18px }
+}

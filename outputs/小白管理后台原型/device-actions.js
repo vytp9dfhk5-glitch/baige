@@ -38,7 +38,7 @@ function agentDevices(i) {
     <div class="association-list">${linked.map((device,index) => `
       <div class="association-row">
         <img class="device-thumb" src="${photo(device.type)}" alt="">
-        <div><h3>${esc(device.type)}</h3><p>${device.usage?.mode === 'personal' ? '仅自己' : '所有人'} · ${esc(expressions[device.expression ?? 0].name)}</p></div>
+        <div><h3>${esc(device.type)} · ${esc(device.serial)}</h3><p>${device.usage?.mode === 'personal' ? '仅自己' : '所有人'} · ${esc(expressions[device.expression ?? 0].name)}</p></div>
         <button class="secondary" data-linked="${index}">解绑设备</button>
       </div>`).join('')}</div>`);
   document.querySelectorAll('#modalBody [data-linked]').forEach(button => {
@@ -52,7 +52,7 @@ function transferAgent(i, device, preferred = null) {
   modal('解绑并更换智能体', `
     <div class="association-row section">
       <img class="device-thumb" src="${photo(device.type)}" alt="">
-      <div><h3>${esc(device.type)}</h3><p>当前智能体为「${esc(current)}」</p></div>
+      <div><h3>${esc(device.type)} · ${esc(device.serial)}</h3><p>当前智能体为「${esc(current)}」</p></div>
     </div>
     <p class="transfer-note">更换后，设备仍绑定当前账号。使用权限、已安装应用和表情包保持不变。</p>
     ${choices.length ? `
@@ -86,7 +86,7 @@ function transferAgent(i, device, preferred = null) {
     if (!next || next === current || !agents.includes(next) ||
         !devices.includes(device) || device.agent !== current) return;
     device.agent = next;
-    logOperation('配置变更', '更换设备智能体', device.type + ' · ' + current + ' → ' + next);
+    logOperation('配置变更', '更换设备智能体', device.type + ' · ' + device.serial + ' · ' + current + ' → ' + next);
     renderDevices();
     renderAgents();
     closeModal();
@@ -94,26 +94,35 @@ function transferAgent(i, device, preferred = null) {
   };
 }
 
-function confirmAccountUnbind(device) {
-  const label = device.type + (device.agent ? ' · ' + device.agent : '');
+function confirmAccountUnbind(device, owner = currentAccount) {
+  const allowed = () => currentAccount && (owner === currentAccount || currentAccount.admin) &&
+    accounts.includes(owner) && owner.devices.includes(device);
+  if (!allowed()) return;
+  const label = device.type + ' · ' + device.serial;
+  const accountLabel = owner.name + '（' + owner.id + '）';
+  const orgView = !$('#orgBindings').hidden;
   openDeviceDialog('unbind', `
     <div class="pack-heading">
       <h2 id="deviceTitle">解除账号绑定</h2>
       <button class="dismiss" aria-label="关闭">${packIcon('close')}</button>
     </div>
-    <p class="unbind-copy">确定解除「${esc(label)}」与当前账号的绑定吗？解绑后，设备将从账号下移除${device.agent ? '，并解除与智能体的关联' : ''}。再次使用需重新绑定。</p>
+    <p class="unbind-copy">确定解除「${esc(label)}」与${owner===currentAccount?'当前账号':'账号'}${esc(accountLabel)}的绑定吗？解绑后，设备将从该账号下移除${device.agent ? '，并解除与智能体「'+esc(device.agent)+'」的关联' : ''}。再次使用需重新绑定。</p>
     <div class="unbind-controls"><button autofocus>取消</button><button class="unbind-confirm">确认解绑</button></div>`);
   deviceDialog.querySelector('[autofocus]').onclick = () => deviceDialog.close();
   deviceDialog.querySelector('.unbind-confirm').onclick = () => {
-    const index = devices.indexOf(device);
     deviceDialog.close();
-    if (index < 0) return;
-    devices.splice(index,1);
+    if (!allowed()) return;
+    owner.devices.splice(owner.devices.indexOf(device),1);
     renderDevices();
     renderAgents();
-    logOperation('用户操作','解除设备与账号的绑定',label);
-    notice(device.type + '已与当前账号解绑（演示）');
-    ($('#devices .device-unbind') || $('#device .heading button')).focus();
+    logOperation('用户操作','解除设备与账号的绑定',label + ' · ' + accountLabel);
+    notice(device.type + '已与' + owner.name + '的账号解绑（演示）');
+    if (orgView) {
+      renderBindings();
+      $('#bindingSearch').focus();
+    } else {
+      ($('#devices .device-unbind') || $('#personalDevices .heading button')).focus();
+    }
   };
 }
 
