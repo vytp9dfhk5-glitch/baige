@@ -1,0 +1,78 @@
+.device-status,.device-card-actions,.pack-heading,.pack-title,.pack-controls,.pack-meta,.pack-tabs,.pack-tools,.unbind-controls,.pack-name {
+  display:flex;
+  align-items:center;
+}
+.device-status { gap:8px; white-space:nowrap }
+.device-unbind {
+  border:0; background:none; font-size:13px; color:#c04953;
+  border-radius:6px; padding:4px 6px;
+}
+.device-unbind:hover { background:#ffedef }
+html[data-theme="dark"] .device-unbind { color:#ffa7b0 }
+html[data-theme="dark"] .device-unbind:hover { background:#492436 }
+.device-card-actions button { min-width:0; white-space:nowrap; padding:11px 4px; font-size:15px; color:#407aba }
+.device-card-actions button:hover { border-color:#91bffc; background:#f1f7ff }
+html[data-theme="dark"] .device-card-actions button:hover { background:#223552 }
+#deviceDialog {
+  --accent:#564ce3; --focus:#675bff; --tint:#f5f4ff; --line:#e1e7f2; --ink:#1e2e48;
+  --sub:#617492; --tray:#f2f4f8; --surface:#fff; --success:#087c68; --success-bg:#e1f8f3;
+  border:1px solid var(--line); background:var(--surface); color:var(--ink); margin:auto;
+  box-shadow:0 20px 70px #13254526; padding:26px; max-height:90dvh;
+}
+html[data-theme="dark"] #deviceDialog {
+  --accent:#9ccaff; --focus:#5da3ff; --tint:#1e3453; --line:#364961; --ink:#f4f8ff;
+  --sub:#c5d3e8; --tray:#0b1421; --surface:#121c2b; --success:#a3e8d6; --success-bg:#153937;
+}
+#deviceDialog::backdrop { background:rgba(13,28,54,.42) }
+#deviceDialog button { cursor:pointer; border:0; border-radius:9px; background:none; color:inherit; padding:8px 12px }
+#deviceDialog button:focus-visible,.device-unbind:focus-visible { outline:3px solid #62a8ff; outline-offset:2px }
+#deviceDialog svg { display:block; flex:none }
+.pack-heading,.pack-controls,.pack-meta { justify-content:space-between; gap:10px }
+.pack-title,.pack-tools { gap:10px }
+.pack-title>span { display:grid; place-items:center; height:38px; width:38px; border-radius:12px; background:#ffedf2; color:#f4496f }
+#deviceDialog .tool { display:inline-flex; align-items:center; gap:6px; color:var(--sub); white-space:nowrap }
+#deviceDialog .upload,#deviceDialog .tool:hover { background:var(--tint); color:var(--accent) }
+#deviceDialog .dismiss { padding:8px; color:var(--sub) }
+#deviceDialog .dismiss:hover { background:var(--tray) }
+.pack-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin:22px 0 16px; max-height:55dvh; overflow:auto; padding:3px }
+#deviceDialog .pack-card { text-align:left; border:1px solid var(--line); padding:12px; border-radius:16px; min-width:0 }
+#deviceDialog .pack-card:hover { border-color:var(--focus) }
+#deviceDialog .pack-card[aria-pressed=true] { background:var(--tint); border-color:var(--focus); box-shadow:inset 0 0 0 1px var(--focus) }
+.pack-art { display:grid; place-items:center; width:100%; aspect-ratio:1.84; background:#030303; border-radius:11px; overflow:hidden }
+.pack-art>* { width:100%; height:100%; object-fit:contain; min-height:0 }
+.pack-meta { margin:12px 2px 0 }
+.pack-copy { display:grid; min-width:0; gap:3px }
+.pack-name { gap:7px; flex-wrap:wrap }
+.pack-name strong { max-width:100%; overflow:hidden; white-space:nowrap; text-overflow:ellipsis }
+.pack-name span { border-radius:5px; font-size:12px; color:var(--success); background:var(--success-bg); padding:2px 6px }
+.pack-copy small,#deviceDialog p { color:var(--sub) }
+.pack-tick { display:grid; place-items:center; width:21px; height:21px; flex:none; border-radius:50%; border:2px solid #cbd5e4 }
+[aria-pressed=true] .pack-tick { background:var(--accent); border-color:transparent; color:var(--surface) }
+.pack-tabs { padding:4px; background:var(--tray); border-radius:12px; flex:1 }
+#deviceDialog .pack-tabs button { flex:1; padding:8px 0; color:var(--sub) }
+#deviceDialog .pack-tabs button[aria-pressed=true] { background:var(--surface); color:var(--accent); font-weight:650; box-shadow:0 2px 7px #20315412 }
+#deviceDialog .preview-art { max-height:57dvh; margin:20px 0 16px }
+#deviceDialog .preview-art>* { max-height:57dvh }
+#deviceDialog .upload-info { margin-top:12px }
+#deviceDialog .upload-info:empty { display:none }
+#deviceDialog[data-mode="unbind"] { width:min(420px,94vw) }
+#deviceDialog .unbind-copy { margin:18px 0 24px; line-height:1.8 }
+.unbind-controls { justify-content:flex-end; gap:10px }
+#deviceDialog .unbind-controls button { padding:9px 18px; background:var(--tray) }
+#deviceDialog .unbind-confirm { background:#d64051; color:#fff }
+#deviceDialog .unbind-confirm:hover { background:#bc293c }
+@keyframes packBreathe { 50% { transform:translateY(-3px) } }
+@keyframes packShine { 50% { opacity:.38 } }
+@media (prefers-reduced-motion:no-preference){
+  .pack-face { animation:packBreathe 3.2s ease-in-out infinite }
+  .pack-stars { animation:packShine 2.5s ease-in-out infinite }
+}
+@media(max-width:600px){
+  #deviceDialog { padding:16px }
+  .pack-tools,.pack-title,.pack-controls { gap:4px }
+  #deviceDialog .tool { padding:7px }
+  .pack-grid { gap:10px; margin:14px 0; grid-template-columns:1fr }
+  #deviceDialog .pack-card { padding:9px }
+  .pack-title>span { width:30px; height:30px }
+  .pack-meta { margin-top:7px }
+}
