@@ -141,6 +141,7 @@ html[data-theme="dark"] .modal .style-copy small,html[data-theme="dark"] .modal 
 .agent-title .agent-icon,.agent-delete { flex:none }
 .agent-card .agent-delete { display:flex; align-items:center; gap:4px; font-size:14px; padding:7px 10px }
 #deviceDialog[data-mode="agent-delete"] { width:min(430px,94vw) }
+#deviceDialog .agent-delete-copy { text-wrap:balance }
 #deviceDialog .unbind-controls .view-bindings { color:#fff; background:#246feb }
 #deviceDialog .unbind-controls .view-bindings:hover { background:#165ad4 }
 </style>
@@ -245,12 +246,16 @@ function requestAgentDeletion(agent) {
   const boundCount = () => owner.devices.filter(device => device.agent === agent.name).length;
   const count = boundCount();
   const name = esc(agent.name);
-  const message = count
-    ? `「${name}」还绑定了 ${count} 台设备。请先为所有设备更换智能体，全部解绑后再删除。`
-    : `确定删除智能体「${name}」吗？删除后无法恢复该智能体的配置。`;
+  const onlyBoundAgent = count > 0 && owner.agentData.length === 1;
+  let message = `确定删除智能体「${name}」吗？删除后无法恢复该智能体的配置。`;
+  if (onlyBoundAgent) {
+    message = onlyAgentHint;
+  } else if (count) {
+    message = `「${name}」还绑定了 ${count} 台设备。请先为所有设备更换智能体，全部解绑后再删除。`;
+  }
   openDeviceDialog('agent-delete', `
     <div class="pack-heading">
-      <h2 id="deviceTitle">${count ? '暂时无法删除' : '删除智能体'}</h2>
+      <h2 id="deviceTitle">${count ? '暂时无法删除' : '删除智能体'}${onlyBoundAgent ? `（已绑定 ${count} 台设备）` : ''}</h2>
       <button class="dismiss" aria-label="关闭">${packIcon('close')}</button>
     </div>
     <p class="unbind-copy agent-delete-copy">${message}</p>
@@ -294,6 +299,6 @@ function voiceFileSelected(input){$('#voiceStatus').textContent=input.files.leng
 
 </script>
 <dialog id="deviceDialog" class="modal" aria-labelledby="deviceTitle"></dialog>
-<script src="device-actions.js?v=roles1"></script>
+<script src="device-actions.js?v=agent-hint1"></script>
 <script src="accounts.js?v=1"></script>
 </body></html>
