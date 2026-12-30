@@ -135,6 +135,15 @@ html[data-theme="dark"] .modal .style-copy small,html[data-theme="dark"] .modal 
 </style>
 <link rel="stylesheet" href="device-actions.css?v=roles1">
 <link rel="stylesheet" href="accounts.css?v=1">
+<style>
+.agent-title { min-width:0; flex-wrap:wrap }
+.agent-title h3,#deviceDialog .agent-delete-copy { overflow-wrap:anywhere }
+.agent-title .agent-icon,.agent-delete { flex:none }
+.agent-card .agent-delete { display:flex; align-items:center; gap:4px; font-size:14px; padding:7px 10px }
+#deviceDialog[data-mode="agent-delete"] { width:min(430px,94vw) }
+#deviceDialog .unbind-controls .view-bindings { color:#fff; background:#246feb }
+#deviceDialog .unbind-controls .view-bindings:hover { background:#165ad4 }
+</style>
 </head><body>
 <div class="login" id="login">
   <div class="card scan-card">
@@ -229,7 +238,47 @@ function toggleMember(i,on){let v=memberNames[i];draft.members=on?[...new Set([.
 function toggleTopic(i,on){let v=['白鸽股价','厦门天气','待办事项','AI行业要闻',...draft.custom][i];draft.topics=on?[...new Set([...draft.topics,v])]:draft.topics.filter(x=>x!==v)}
 function addTopic(){let v=$('#customTopic').value.trim();if(!v)return;if(!draft.custom.includes(v))draft.custom.push(v);if(!draft.topics.includes(v))draft.topics.push(v);renderAgentModal()}
 function finishAgent(){captureAgent();if(!draft.name.trim()){notice('请填写智能体名称');agentStep=0;renderAgentModal();return}let name=draft.name.trim();if(agentData.some((a,i)=>a.name===name&&i!==draft.editIndex)){notice('智能体名称已存在');return}let idx=draft.editIndex;if(idx===undefined)agentData.push({...draft,name});else {let old=agentData[idx].name;agentData[idx]={...draft,name};devices.forEach(d=>{if(d.agent===old)d.agent=name})}agents=agentData.map(a=>a.name);logOperation('配置变更',idx===undefined?'创建智能体':'编辑智能体',name);renderAgents();renderDevices();if(deviceAgentReturn){restoreDeviceDraft(name);notice('智能体已创建，请确认设备配置')}else{closeModal();notice('智能体已保存（演示）')}}
-function renderAgents(){$('#agentEmpty').classList.toggle('hidden',agentData.length>0);$('#agentList').innerHTML=agentData.map((a,i)=>{let count=devices.filter(d=>d.agent===a.name).length;return `<div class="card agent-card"><div class="row"><div class="agent-title"><span class="agent-icon">${esc(a.name.slice(0,1))}</span><h3>${esc(a.name)}</h3><span class="${count?'badge':'unbound'}">${count?'已绑定设备':'未绑定'}</span></div></div><div class="agent-summary"><div><small>回复人设</small><b>${esc(a.persona||'未设置')}</b></div><div><small>音色</small><b>${esc(a.voice||'未设置')}</b></div></div><div class="agent-actions"><button class="secondary" onclick="openAgent(${i})">☷ 配置</button><button class="secondary" onclick="agentDevices(${i})">▣ 设备（${count}）</button><button class="secondary" onclick="agentHistory(${i})">◷ 历史消息</button></div></div>`}).join('')}
+function renderAgents(){$('#agentEmpty').classList.toggle('hidden',agentData.length>0);$('#agentList').innerHTML=agentData.map((a,i)=>{let count=devices.filter(d=>d.agent===a.name).length;return `<div class="card agent-card"><div class="row"><div class="agent-title"><span class="agent-icon">${esc(a.name.slice(0,1))}</span><h3>${esc(a.name)}</h3><span class="${count?'badge':'unbound'}">${count?'已绑定设备':'未绑定'}</span></div><button type="button" class="device-unbind agent-delete" onclick="requestAgentDeletion(agentData[${i}])"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg>删除</button></div><div class="agent-summary"><div><small>回复人设</small><b>${esc(a.persona||'未设置')}</b></div><div><small>音色</small><b>${esc(a.voice||'未设置')}</b></div></div><div class="agent-actions"><button class="secondary" onclick="openAgent(${i})">☷ 配置</button><button class="secondary" onclick="agentDevices(${i})">▣ 设备（${count}）</button><button class="secondary" onclick="agentHistory(${i})">◷ 历史消息</button></div></div>`}).join('')}
+function requestAgentDeletion(agent) {
+  const owner = currentAccount;
+  if (!owner || !owner.agentData.includes(agent)) return;
+  const boundCount = () => owner.devices.filter(device => device.agent === agent.name).length;
+  const count = boundCount();
+  const name = esc(agent.name);
+  const message = count
+    ? `「${name}」还绑定了 ${count} 台设备。请先为所有设备更换智能体，全部解绑后再删除。`
+    : `确定删除智能体「${name}」吗？删除后无法恢复该智能体的配置。`;
+  openDeviceDialog('agent-delete', `
+    <div class="pack-heading">
+      <h2 id="deviceTitle">${count ? '暂时无法删除' : '删除智能体'}</h2>
+      <button class="dismiss" aria-label="关闭">${packIcon('close')}</button>
+    </div>
+    <p class="unbind-copy agent-delete-copy">${message}</p>
+    <div class="unbind-controls">
+      <button autofocus>取消</button>
+      <button class="${count ? 'view-bindings' : 'unbind-confirm'}">${count ? '查看绑定设备' : '确认删除'}</button>
+    </div>`);
+  deviceDialog.querySelector('[autofocus]').onclick = () => deviceDialog.close();
+  deviceDialog.querySelector('.unbind-controls button:last-child').onclick = () => {
+    const index = agentData.indexOf(agent);
+    if (!deviceDialog.open || owner !== currentAccount || index < 0) return;
+    if (count) {
+      deviceDialog.close();
+      agentDevices(index);
+      return;
+    }
+    // 确认时重新检查，弹窗打开后新增的绑定也必须阻止删除。
+    if (boundCount()) return requestAgentDeletion(agent);
+    deviceDialog.close();
+    agentData.splice(index, 1);
+    agents = agentData.map(a => a.name);
+    logOperation('配置变更', '删除智能体', agent.name);
+    renderAgents();
+    notice('已删除智能体「' + agent.name + '」');
+    ($('#agentList .agent-delete') || $('#agent .heading button')).focus();
+  };
+}
+
 function agentHistory(i){modal(agentData[i].name+' · 历史消息',`<div class="history-layout"><div class="history-list"><h3>历史对话</h3><p>暂无历史对话</p></div><div class="history-empty"><div>◷</div><h3>暂无历史消息</h3><p>对话记录接入后将在此展示</p></div></div>`)}
 function activateAgent(i){if(!devices.some(d=>d.agent===agentData[i].name)){notice('请先绑定设备并关联该智能体');return}notice('智能体已启用（演示）')}
 function loadMyProfile(){try{let saved=localStorage.getItem(profileStorageKey());if(saved){let data=JSON.parse(saved);if(data&&typeof data==='object'){memberProfiles[0]={...memberProfiles[0],...data};memberNames[0]=memberProfiles[0].name||'余雪薇'}}}catch(e){}}
