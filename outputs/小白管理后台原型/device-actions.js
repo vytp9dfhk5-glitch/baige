@@ -46,6 +46,8 @@ function agentDevices(i) {
   });
 }
 
+const onlyAgentHint = '目前仅创建1个智能体，暂无其他智能体，请先创建一个智能体再更换，避免影响设备使用';
+
 function transferAgent(i, device, preferred = null) {
   const current = agentData[i].name;
   const choices = agents.filter(name => name !== current);
@@ -62,7 +64,7 @@ function transferAgent(i, device, preferred = null) {
           <option value="" disabled selected>请选择其他智能体</option>
           ${choices.map((name,index) => `<option value="${index}">${esc(name)}</option>`).join('')}
         </select>
-      </div>` : '<p class="transfer-empty">暂无其他智能体，请先创建一个智能体再更换。</p>'}
+      </div>` : `<p class="transfer-empty">${onlyAgentHint}</p>`}
     <div class="transfer-footer">
       <button class="secondary">取消</button>
       <button class="primary" ${choices.length ? 'disabled' : ''}>${choices.length ? '确认更换' : '创建智能体'}</button>
