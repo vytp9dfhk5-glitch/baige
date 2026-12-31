@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>福启新春 · 羊年版 · 白鸽在线 3D 手势粒子</title>
+<link rel="stylesheet" href="spring.css">
+</head>
+<body data-page="intro">
+<canvas id="sky"></canvas><div id="decor"></div><canvas id="particles"></canvas>
+<canvas id="flock" aria-hidden="true"></canvas><header><div class="brand"><img id="sourceMark" src="art/maskGroup.png" alt=""><svg class="brandMark" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49" fill="#dd1418"/><path fill="#a91318" d="M58 18Q111 32 85 83L50 58Z"/><path fill="#fff" d="M31 68V35a19 19 0 1 1 38 0v33q11 3 15 17Q50 114 16 85Q20 72 31 68"/><path fill="#ffedd8" d="M32 67Q72 57 84 85Q68 100 44 99Q43 76 32 67"/><g fill="#221412"><circle cx="36" cy="36" r="2.8"/><circle cx="64" cy="36" r="2.8"/></g><ellipse cx="50" cy="40" rx="10" ry="11" fill="#e57a33"/></svg>白鸽在线 <small>3D 手势粒子</small></div>
+<nav>
+<button id="back" hidden>返回选择页</button>
+<button id="sound" aria-label="关闭声音" title="关闭声音"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4Z"/><path class="waves" d="M16 8q4 4 0 8M19 5q7 7 0 14"/><path class="off" d="M16 9l6 6m-6 0 6-6"/></svg></button>
+<button id="full" aria-label="切换全屏" title="切换全屏"><svg viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button>
+</nav></header>
+<main>
+<section id="intro">
+<div class="headline"><h1>羊年大吉</h1><span>迎春</span></div>
+<button id="openFlock" aria-label="展开粒子，进入小羊选择页"><span class="openText">张开手掌，展开粒子</span><span id="palmProgress"></span></button>
+</section>
+<section id="home" hidden>
+<div class="headline"><h1>羊年大吉</h1><span>迎春</span></div>
+
+<div id="orbit" role="group" aria-label="选择内容"></div>
+<div class="action"><button id="enter"></button><p id="subtitle"></p><div id="gestureProgress"></div><span id="confirmText">捏合手指打开</span></div>
+</section>
+<section id="detail" hidden><article><button id="closeDetail" aria-label="返回选择页">×</button><h2></h2><p></p><img alt=""></article></section>
+<section id="prepare" hidden><div class="kicker">神秘游戏 · 本次抽中</div><h2></h2><p></p><div class="demo"></div><div id="countin" role="timer" aria-label="开局倒计时"><svg viewBox="0 0 104 104" aria-hidden="true"><circle cx="52" cy="52" r="48"/><circle id="countArc" cx="52" cy="52" r="48" pathLength="1"/></svg><strong>3</strong></div><div class="readiness"></div></section>
+<section id="game" hidden>
+<div id="board"><div class="stat"><small>得分</small><strong id="score">0</strong></div><div><h2></h2><p></p></div><div class="stat"><small>剩余时间</small><strong id="timer">30</strong> 秒</div></div>
+<div id="progress"></div>
+<div id="cue"></div><div id="lanes"></div>
+<div id="coach"><div id="combo"></div><div class="demo"></div><div id="grade"></div></div>
+<div id="hint"></div>
+</section>
+<section id="result" hidden><div class="kicker">新春挑战 · 本局成绩</div><h2></h2><div class="final"><strong></strong> 分</div><p></p><div class="report"></div><div class="returnTrack"><div id="returnBar"></div></div><div class="footnote"></div></section>
+</main><aside id="tips">
+<h3>手势指引</h3>
+<div><svg viewBox="0 0 48 48"><path d="M15 24V10a3 3 0 0 1 6 0v11V6a3 3 0 0 1 6 0v15V9a3 3 0 0 1 6 0v14-8a3 3 0 0 1 6 0v14a14 14 0 0 1-25 9L5 25q-2-6 4-5l6 7v-3Z"/></svg><p>五指张开<small>左右移动选择</small></p></div>
+<div><svg viewBox="0 0 48 48"><path d="M10 32q-2-6 4-7l7 1q4 1 6-4l-10-6q-6-3-2-7 2-1 6 0l15 8q5 4 5 11l-2 8q-2 8-12 8-7 0-17-12Z M24 13l4-6q4-3 6 2l-3 5m4-1 3-3q5 0 3 5l-2 5M5 12h4M7 6l3 2M6 18l4-2"/></svg><p>捏合手指<small>打开选中内容</small></p></div>
+<div><svg viewBox="0 0 48 48"><path d="M13 21q9-7 10-16 6-3 7 5l-2 8h9q7 1 5 7l-3 13q-1 4-6 4H21l-8-3Zm0-1H5v20h8"/></svg><p>竖起拇指<small>返回首页</small></p></div>
+</aside>
+<button id="camera"><div class="camTitle"><i></i><span>手势追踪</span><small id="state">未开启</small></div>
+<div class="lens"><video id="feed" autoplay playsinline muted></video><canvas id="tracking"></canvas>
+<div id="permission"><svg viewBox="0 0 32 32"><rect x="2" y="7" width="19" height="18" rx="4"/><path d="M21 13l8-5v16l-8-5Z"/></svg><span>开启摄像头</span></div>
+</div></button><div id="toast" role="status"></div>
+<script src="products.js"></script><script src="art.js"></script><script src="music.js"></script><script src="vision.js"></script><script src="dove.js"></script><script src="app.js"></script>
+</body>
+</html>
