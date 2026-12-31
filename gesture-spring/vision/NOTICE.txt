@@ -1,0 +1,9 @@
+MediaPipe Tasks Vision 0.10.21 and MediaPipe models, Google LLC / The MediaPipe Authors.
+License: Apache 2.0, see LICENSE.txt.
+The hand-lite.task asset combines Google's palm_detection_lite.tflite and hand_landmark_lite.tflite
+with compatible preprocessing metadata and handedness labels from hand_landmarker.task.
+Model weights are unmodified. The original task is retained as a fallback.
+https://storage.googleapis.com/mediapipe-assets/palm_detection_lite.tflite
+https://storage.googleapis.com/mediapipe-assets/hand_landmark_lite.tflite
+https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task
+https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task

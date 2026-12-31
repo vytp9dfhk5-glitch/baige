@@ -355,7 +355,7 @@ function loop(now){
  else if(page==='game')play(now);
  else if(page==='result')resultTick(age);
  if(page==='detail'&&now-lastBrowse>90000)home();
- if(now-lastTick>=(page==='intro'?32:24)){paint(now,page);dove.draw(now,page);lastTick=now}
+ if(now-lastTick>=(vision.preparing?75:page==='intro'?32:24)){paint(now,page);dove.draw(now,page);lastTick=now}
 }
 document.addEventListener('pointerdown',music.unlock);
 $('#camera').onclick=async()=>{await vision.toggle();if(demoOnly&&page==='game'&&vision.enabled)beginCountdown()};
