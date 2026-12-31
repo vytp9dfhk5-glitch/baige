@@ -154,6 +154,7 @@ function readPose(p,aspect,now){
  if(m.yaw===null){lost();return '请露脸'}
  facing=facing===null?m.yaw:.6*facing+.4*m.yaw;
  if(now<t0||baseline===null){
+ if(calibration.length>48)calibration.shift();
  if(Math.abs(facing)<.24)calibration.push(facing);
  if(calibration.length>=8)baseline=calibration.slice(-32).sort((a,b)=>a-b)[Math.floor(Math.min(32,calibration.length)/2)]
  }
@@ -191,13 +192,27 @@ function drawGame(){
  beginCountdown();
 }
 const COUNTDOWN_MS=3000;
+let waitingForModel=false;
 function beginCountdown(){
  baseline=null;calibration=[];show('prepare');
- t0=pageSince+COUNTDOWN_MS;music.begin(id,pageSince);burst(W/2,H*.43,56);
+ waitingForModel=vision.preparing;
+ t0=waitingForModel?Infinity:pageSince+COUNTDOWN_MS;
+ if(!waitingForModel)music.begin(id,pageSince);burst(W/2,H*.43,56);
  text('#prepare h2',game.name);text('#prepare p',game.intro);
  countdown(pageSince);
 }
 function countdown(now){
+ if(vision.preparing){
+  if(!waitingForModel){waitingForModel=true;music.stop();t0=Infinity}
+  text('#countin strong','3');
+  $('#countArc').style.strokeDashoffset=String(1-vision.progress/100);
+  avatar($('#prepare .demo'),-1);
+  text('.readiness',vision.enabled?'动作识别准备中':'等待摄像头授权');
+  return
+ }
+ if(waitingForModel){
+  waitingForModel=false;t0=now+COUNTDOWN_MS;music.begin(id,now)
+ }
  const remaining=t0-now;
  if(remaining<=0){start(now);return}
  music.tick();
@@ -340,7 +355,7 @@ function loop(now){
  else if(page==='game')play(now);
  else if(page==='result')resultTick(age);
  if(page==='detail'&&now-lastBrowse>90000)home();
- if(now-lastTick>=24){paint(now,page);dove.draw(now,page);lastTick=now}
+ if(now-lastTick>=(page==='intro'?32:24)){paint(now,page);dove.draw(now,page);lastTick=now}
 }
 document.addEventListener('pointerdown',music.unlock);
 $('#camera').onclick=async()=>{await vision.toggle();if(demoOnly&&page==='game'&&vision.enabled)beginCountdown()};
